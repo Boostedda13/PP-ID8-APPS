@@ -33,9 +33,11 @@ function drawControl(record, box, slot, heat, pictures, picture, pressed) {
         const center = x + w / 2 + 24;
         record.image(pictures[heat.level > 0 ? 1 : 0], center - size / 2, y + 42 - size / 2, size, size);
         if (heat.level) {
-            const step = w / heat.max;
+            const gap = heat.max > 1 ? 9 : 0;
+            const inset = heat.max > 1 ? 8 : 1.5;
+            const width = (w - 2 * inset - gap * (heat.max - 1)) / heat.max;
             for (let level = 0; level < heat.max; level++) {
-                record.roundRect(x + level * step, y + 86, step - 3, 6, 2,
+                record.roundRect(x + inset + level * (width + gap), y + 86, width, 6, 2,
                     level < heat.level ? OVERLAY_COLORS.strip.heat : OVERLAY_COLORS.strip.heatTrack);
             }
         }

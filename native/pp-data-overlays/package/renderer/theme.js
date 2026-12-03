@@ -21,7 +21,7 @@ const SIZE = {
 const COLOR = {
     background: PALETTE.black, text: PALETTE.white, border: PALETTE.border, rowBorder: PALETTE.rowBorder,
     disabled: PALETTE.disabled, track: PALETTE.track, map: PALETTE.gold, mapSelected: PALETTE.brightGold,
-    selected: PALETTE.violet,
+    selected: PALETTE.violet, tabFocus: PALETTE.brightGold,
 };
 
 const METRIC_COLORS = {
