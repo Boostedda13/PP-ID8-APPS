@@ -1,9 +1,9 @@
 {
   "id": "pp-data-overlays",
   "kind": "tool",
-  "version": "0.1.8",
+  "version": "0.1.9",
   "title": "PP DATA Overlays",
-  "description": "iDrive 8 shortcut strip and heater buttons for PP DATA.",
+  "description": "iDrive 8 shortcut strip, heater buttons, and M Mode mappings for PP DATA.",
   "mguHmi": [
     "ID8"
   ],
@@ -32,6 +32,21 @@
     {
       "path": "tools/pp-data-overlays/config.js",
       "from": "tools/pp-data-overlays/config.js",
+      "mode": "0644"
+    },
+    {
+      "path": "tools/pp-data-overlays/m-mode.js",
+      "from": "tools/pp-data-overlays/m-mode.js",
+      "mode": "0644"
+    },
+    {
+      "path": "tools/pp-data-overlays/m-mode-transport.js",
+      "from": "tools/pp-data-overlays/m-mode-transport.js",
+      "mode": "0644"
+    },
+    {
+      "path": "tools/pp-data-overlays/m-mode-worker.js",
+      "from": "tools/pp-data-overlays/m-mode-worker.js",
       "mode": "0644"
     },
     {

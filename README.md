@@ -2,13 +2,17 @@
 
 Add `Boostedda13/PP-ID8-APPS` manually as a GitHub source in MGU Store. Follow
 `main` and install **PP DATA** for iDrive 8. The latest published versions
-are PP DATA `0.2.24` and Overlays `0.1.8`. Installing or updating PP DATA also installs the required
+are PP DATA `0.2.25` and Overlays `0.1.9`. Installing or updating PP DATA also installs the required
 PP DATA Overlays companion through the Store. With no saved shortcut layout, one PP DATA
 icon appears centered to the left of Climate Menu. Settings → Overlays lets you replace it
 or set the shortcut count to zero. The PP DATA shortcut and its picker thumbnail use the bundled PP logo. The seat heaters keep four separate bars at full heat.
 PP DATA restores the dashboard immediately after an outside touch when it
 still has focus. The factory Home and Climate Menu keep their normal behavior.
 Restart iDrive if the Store lists a restart as pending.
+
+Settings → Overlays now has an M Mode card under Climate. On supported
+firmware, enable the link to apply ROAD or SPORT from the steering-wheel
+M1 and M2 buttons. Startup SPORT is a separate option. Select TRACK in BMW M Mode.
 
 PP DATA has Engine, Fuel & Air, Transmission, Details, Fault Codes, and
 Settings pages. Turn the iDrive knob to highlight an enabled control, then
