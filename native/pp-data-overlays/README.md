@@ -14,9 +14,9 @@ Settings → Overlays shows shortcut configuration, live climate status, and M M
 
 Keep the files together in the same Store catalog directory. They can be staged as a USB Store source under `mgu-repo/` or hosted together as an HTTPS catalog. Both provide the same app and tool versions. [Store catalog formats](https://github.com/robertnisipeanu/mgu-store/blob/main/docs/PUBLISHING.md#2-catalog)
 
-To build from this repository on a workstation, run `python3 tools/pp-data-overlays/build.py --out <directory>`.
+The build runs from the PP DATA [development source](https://github.com/Boostedda13/car-apps/tree/main/apps/pp_engine_preview/source). Use `python3 tools/pp-data-overlays/build.py --out <directory>` from that directory.
 
-The personal Store follows `main` in `Boostedda13/PP-ID8-APPS`. Add `--repo-out <staging-directory>` to prepare the matching branch files. The output preserves the prebuilt-app layout and declares Overlays in PP DATA's Store requirements. Merge the staged files into the existing Store checkout so its history and root README are preserved.
+The personal Store follows `main` in `Boostedda13/PP-ID8-APPS`. Add `--repo-out <staging-directory>` to prepare the matching branch files. The output preserves the prebuilt-app layout and declares Overlays in PP DATA's Store requirements. Update the existing Store tree in one commit, keeping its root README and prior versioned packages.
 
 The tool is listed separately. The Store prevents removing it alone while PP DATA requires it and offers to remove it alongside PP DATA when no other installed component needs it.
 
