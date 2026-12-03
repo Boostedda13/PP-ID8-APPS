@@ -2,24 +2,29 @@
 
 Add `Boostedda13/PP-ID8-APPS` manually as a GitHub source in MGU Store. Follow
 `main` and install **PP DATA** for iDrive 8. The latest published versions
-are PP DATA `0.2.19` and Overlays `0.1.3`. The app uses the MGU renderer for its dashboard and
-page navigation. Installing or updating PP DATA also installs the required
+are PP DATA `0.2.20` and Overlays `0.1.4`. Installing or updating PP DATA also installs the required
 PP DATA Overlays companion through the Store. Settings → Overlays controls
 its shortcut layout. The seat heaters keep four separate bars at full heat.
+PP DATA restores the dashboard immediately after an outside touch when it
+still has focus. The factory Home and Climate Menu keep their normal behavior.
 Restart iDrive if the Store lists a restart as pending.
 
 PP DATA has Engine, Fuel & Air, Transmission, Details, Fault Codes, and
-Settings pages. Turn the iDrive knob to highlight a tab in gold, then press
-it to open that tab. Touch works throughout the app. Engine displays the gear
-number first, for example `8D`, and uses a fallback for recognized ZF 8HP variants. Fuel & Air shows live fuel flow and samples its
-charts while the tab is open. Fault Codes runs a manual scan and displays the
+Settings pages. Turn the iDrive knob to highlight an enabled control, then
+press it to activate the control. The gold outline clears after five seconds
+of inactivity. For numeric settings, press to edit, turn to adjust, and
+press again to save. Tilt left to cancel. Touch works throughout the app.
+Engine displays the gear number first, for example `8D`, and uses a fallback
+for recognized ZF 8HP variants. Fuel & Air shows live fuel flow and samples
+its charts while the tab is open. Fault Codes runs a manual scan and displays the
 last saved count. Clearing requires confirmation and a stationary vehicle
 with the engine off. The compact Settings panel sits at the lower left and
 offers Metric or SAE units, gauge maxima, and optional warning and alarm
 thresholds.
 
 Enable **MHD strip** in Settings to show one-tap Map, Exhaust and Max Cooling
-controls above the Engine gauges. The strip defaults to off and requires a
+controls above the Engine gauges. Touch or use the knob to select them.
+The strip defaults to off and requires a
 compatible MHD tune. A highlighted button shows the last command acknowledged
 by the engine controller. Max Cooling On requires a fresh reading above 500 rpm.
 
