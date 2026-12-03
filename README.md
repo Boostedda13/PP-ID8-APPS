@@ -2,7 +2,7 @@
 
 Add `Boostedda13/PP-ID8-APPS` manually as a GitHub source in MGU Store. Follow
 `main` and install **PP DATA** for iDrive 8. The latest published versions
-are PP DATA `0.2.28` and Overlays `0.1.12`. Installing or updating PP DATA also installs the required
+are PP DATA `0.2.29` and Overlays `0.1.13`. Installing or updating PP DATA also installs the required
 PP DATA Overlays companion through the Store. With no saved shortcut layout, one PP DATA
 icon appears centered to the left of Climate Menu. Settings → Overlays lets you replace it
 or set the shortcut count to zero. The app icon, shortcut, and picker thumbnail share the enlarged PP lettering.
@@ -12,9 +12,15 @@ PP DATA restores the dashboard immediately after an outside touch when it
 still has focus. The factory Home and Climate Menu keep their normal behavior.
 Restart iDrive if the Store lists a restart as pending.
 
-Settings → Overlays now has an M Mode card under Climate. On supported
+Settings → Overlays groups Shortcuts and M Mode on the left and Shift lights on the right.
+Live seat and steering-wheel heat status appears on the climate bar. On supported
 firmware, enable the link to apply ROAD or SPORT from the steering-wheel
 M1 and M2 buttons. Startup SPORT is a separate option. Select TRACK in BMW M Mode.
+
+Custom shift lights start off. You can enable them for the instrument cluster, include the HUD,
+and set the RPM where the lights begin and where they all flash. The defaults are 4,500 and
+6,500 RPM. Custom lights require Cluster renderer 0.3.6 or later. Vehicles reporting factory
+M shift lights keep the BMW display. [Cluster renderer](https://github.com/robertnisipeanu/idrive-apps/tree/main/native/cluster-render)
 
 PP DATA has Engine, Fuel & Air, Transmission, Details, Fault Codes, and
 Settings pages. Turn the iDrive knob to highlight an enabled control, then

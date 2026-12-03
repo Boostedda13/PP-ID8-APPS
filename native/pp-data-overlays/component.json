@@ -1,9 +1,9 @@
 {
   "id": "pp-data-overlays",
   "kind": "tool",
-  "version": "0.1.12",
+  "version": "0.1.13",
   "title": "PP DATA Overlays",
-  "description": "iDrive 8 shortcut strip, heater buttons, and M Mode mappings for PP DATA.",
+  "description": "iDrive 8 shortcuts, heater buttons, shift lights, and M Mode mappings for PP DATA.",
   "mguHmi": [
     "ID8"
   ],
@@ -70,8 +70,28 @@
       "mode": "0644"
     },
     {
+      "path": "tools/pp-data-overlays/shift-lights.js",
+      "from": "tools/pp-data-overlays/shift-lights.js",
+      "mode": "0644"
+    },
+    {
+      "path": "tools/pp-data-overlays/shift-renderer.js",
+      "from": "tools/pp-data-overlays/shift-renderer.js",
+      "mode": "0644"
+    },
+    {
+      "path": "tools/pp-data-overlays/shift-worker.js",
+      "from": "tools/pp-data-overlays/shift-worker.js",
+      "mode": "0644"
+    },
+    {
       "path": "tools/pp-data-overlays/strip.js",
       "from": "tools/pp-data-overlays/strip.js",
+      "mode": "0644"
+    },
+    {
+      "path": "package/data/shift-settings.js",
+      "from": "package/data/shift-settings.js",
       "mode": "0644"
     },
     {
