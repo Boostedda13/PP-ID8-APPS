@@ -2,12 +2,12 @@
 
 Add `Boostedda13/PP-ID8-APPS` manually as a GitHub source in MGU Store. Follow
 `main` and install **PP DATA** for iDrive 8. The latest published versions
-are PP DATA `0.2.27` and Overlays `0.1.11`. Installing or updating PP DATA also installs the required
+are PP DATA `0.2.28` and Overlays `0.1.12`. Installing or updating PP DATA also installs the required
 PP DATA Overlays companion through the Store. With no saved shortcut layout, one PP DATA
 icon appears centered to the left of Climate Menu. Settings → Overlays lets you replace it
 or set the shortcut count to zero. The app icon, shortcut, and picker thumbnail share the enlarged PP lettering.
-The seat heater icons have transparent backgrounds at every level. At full heat,
-the overlay draws four separate bars with transparent gaps.
+At four of four, the seat heater overlay draws three small dark dividers
+to keep the four red bars distinct. The area around the seat icon stays transparent.
 PP DATA restores the dashboard immediately after an outside touch when it
 still has focus. The factory Home and Climate Menu keep their normal behavior.
 Restart iDrive if the Store lists a restart as pending.
