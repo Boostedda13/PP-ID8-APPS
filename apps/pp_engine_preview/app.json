@@ -1,6 +1,6 @@
 {
   "id": "pp_engine_preview",
-  "version": "0.2.33",
+  "version": "0.2.34",
   "title": "PP DATA",
   "description": "Live engine readings, fault diagnostics, and climate-bar shortcuts for iDrive 8. Installs the PP DATA Overlays companion.",
   "mguHmi": [
