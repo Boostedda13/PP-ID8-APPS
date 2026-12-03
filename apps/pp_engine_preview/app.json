@@ -1,15 +1,15 @@
 {
   "id": "pp_engine_preview",
-  "version": "0.2.16",
+  "version": "0.2.17",
   "title": "PP DATA",
-  "description": "Live engine readings, fuel and air, and fault diagnostics for iDrive 8.",
+  "description": "Live engine readings, fault diagnostics, and optional Overlays controls for iDrive 8.",
   "mguHmi": [
     "ID8"
   ],
-  "needs": [
-    "renderer"
-  ],
   "requires": {
     "mgu-deploy": "0.7.5"
-  }
+  },
+  "needs": [
+    "renderer"
+  ]
 }

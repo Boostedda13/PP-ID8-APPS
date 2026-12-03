@@ -8,5 +8,10 @@
     },
     "uninstallable": true
   },
-  "tools": []
+  "tools": [
+    {
+      "id": "pp-data-overlays",
+      "path": "native/pp-data-overlays"
+    }
+  ]
 }
