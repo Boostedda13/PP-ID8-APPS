@@ -2,7 +2,7 @@
 
 Add `Boostedda13/PP-ID8-APPS` manually as a GitHub source in MGU Store. Follow
 `main` and install **PP DATA** for iDrive 8. The latest published versions
-are PP DATA `0.2.30` and Overlays `0.1.14`. Installing or updating PP DATA also installs the required
+are PP DATA `0.2.31` and Overlays `0.1.15`. Installing or updating PP DATA also installs the required
 PP DATA Overlays companion through the Store. With no saved shortcut layout, one PP DATA
 icon appears centered to the left of Climate Menu. Settings → Overlays lets you replace it
 or set the shortcut count to zero. The app icon, shortcut, and picker thumbnail share the enlarged PP lettering.
@@ -11,6 +11,21 @@ to keep the four red bars distinct. The area around the seat icon stays transpar
 PP DATA restores the dashboard immediately after an outside touch when it
 still has focus. The factory Home and Climate Menu keep their normal behavior.
 Restart iDrive if the Store lists a restart as pending.
+
+Use the Store’s **Update** action to keep gauge limits, warning and alarm values
+and switches, units, language, MHD preferences, and learned fuel calibration. If the
+Store replaces PP DATA on reboot, the companion can restore preferences from
+the matching installer backup. Any edits made while waiting are merged into the
+restored settings. Recovery requires the installer to retain the backup and its update record.
+
+**Shift Point Encouragement** is off by default in regular Settings. With the ignition
+on, the engine off and the vehicle in Park, enable it and open Engine. The parked
+preview sweeps from 6,000 simulated RPM to your Engine speed Alarm and back down.
+Each RPM selects the same picture in either direction. The eighth picture starts
+at the saved alarm value, even if the alarm is off. With factory settings this is
+7,200 RPM. A threshold of 6,000 RPM or less hides the sequence. The picture covers
+the upper-left Engine speed and Boost labels and moves down with the Engine speed
+box when the MHD strip is enabled. Leave Engine and return to replay.
 
 Settings → Overlays has three equal-width cards for Shortcuts, M Mode, and Shift lights.
 Each choice sits beside its label. Turning the knob visits one card at a time.
