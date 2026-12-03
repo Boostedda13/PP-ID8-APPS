@@ -48,7 +48,6 @@ const OVERLAY_COLORS = {
     },
     selectionAlpha: '21',
     strip: {
-        tile: '#080d12', pressed: '#172f2e', border: '#607483',
         heat: PALETTE.red, heatTrack: '#363636',
     },
 };

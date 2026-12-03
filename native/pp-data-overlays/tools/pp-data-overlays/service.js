@@ -19,6 +19,7 @@ const chmod = promisify(fs.chmod);
 const chown = promisify(fs.chown);
 const unlink = promisify(fs.unlink);
 const CAT_MAX_AGE = 20000;
+const APP_START_SETTLE_MS = 1500;
 
 function createPreviewQueue(load, send) {
     let request = null;
@@ -182,6 +183,8 @@ function createController(initial, write, scan, hmi, changed, clock = Date.now) 
                     if (!app || state !== before || !hmi.start) throw error;
                     // The registered app may have stopped when its window closed.
                     await hmi.start(app.id);
+                    // AppStart acknowledges the request before the app registers its screen.
+                    await new Promise((resolve) => setTimeout(resolve, APP_START_SETTLE_MS));
                     if (state === before) await hmi.open(route);
                 }
             }
@@ -213,7 +216,7 @@ async function run() {
     const initial = await load(SETTINGS);
     const { RenderClient } = require(RENDERER);
     const createClimate = require('./climate');
-    const gpu = new RenderClient(APP, console, { mode: 'layer', kit: record, socket: '/run/mgu-render/render.sock' });
+    const createRenderer = () => new RenderClient(APP, console, { mode: 'layer', kit: record, socket: '/run/mgu-render/render.sock' });
     const hmi = navigation();
     const clients = new Set();
     let strip;
@@ -228,7 +231,7 @@ async function run() {
         else client.write(JSON.stringify(value) + '\n');
     };
     const appIcons = createAppIcons((source) => loadIcon(source, APP_ROOT), (pictures) => strip.setAppIcons(pictures), (picture) => {
-        if (typeof gpu.dropImage === 'function') gpu.dropImage(picture);
+        if (strip) strip.dropImage(picture);
         record.dropImage(picture);
     });
     const controller = createController(initial, (next) => save(SETTINGS, next), installedApps, hmi, (view, sources) => {
@@ -320,7 +323,7 @@ async function run() {
         server.listen(SOCKET, () => { server.removeListener('error', reject); resolve(); });
     });
     await chmod(SOCKET, 0o600);
-    strip = startStrip(gpu, (key, held) => {
+    strip = startStrip(createRenderer, (key, held) => {
         if (typeof key === 'number') controller.gesture(key, held);
         else climate.tap(key);
     }, controller.status);

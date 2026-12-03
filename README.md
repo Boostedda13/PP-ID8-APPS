@@ -3,7 +3,9 @@
 Add `Boostedda13/PP-ID8-APPS` manually as a GitHub source in MGU Store. Follow
 `main` or select **Tags** to track numbered versions. Choose **PP DATA** to
 install the iDrive 8 app. The app uses the MGU renderer for its dashboard and
-page navigation.
+page navigation. Installing or updating PP DATA also installs the required
+PP DATA Overlays companion through the Store. Settings → Overlays controls
+its shortcut layout. Restart iDrive if the Store lists a restart as pending.
 
 PP DATA has Engine, Fuel & Air, Transmission, Details, Fault Codes, and
 Settings pages. Engine shows live readings and supplies a gear fallback for
