@@ -2,7 +2,7 @@
 
 Add `Boostedda13/PP-ID8-APPS` manually as a GitHub source in MGU Store. Follow
 `main` and install **PP DATA** for iDrive 8. The latest published versions
-are PP DATA `0.2.32` and Overlays `0.1.15`. Installing or updating PP DATA also installs the required
+are PP DATA `0.2.33` and Overlays `0.1.15`. Installing or updating PP DATA also installs the required
 PP DATA Overlays companion through the Store. With no saved shortcut layout, one PP DATA
 icon appears centered to the left of Climate Menu. Settings → Overlays lets you replace it
 or set the shortcut count to zero. The app icon, shortcut, and picker thumbnail share the enlarged PP lettering.
@@ -18,13 +18,13 @@ Store replaces PP DATA on reboot, the companion can restore preferences from
 the matching installer backup. Any edits made while waiting are merged into the
 restored settings. Recovery requires the installer to retain the backup and its update record.
 
-In regular **Settings**, the violet **Shift Point Encouragement** switch is first
+In regular **Settings**, the violet **Shift Encouragement** switch is first
 to the right of the gauge table. MHD strip and Español each have their own bordered
 row. Tap anywhere on a row or highlight it with the knob and press. A filled switch
 with the thumb on the right means On. Warning and alarm switches use the same pattern.
 The gold outline follows knob focus, and a chevron marks the separate Overlays menu.
 
-**Shift Point Encouragement** starts off. With the ignition
+**Shift Encouragement** starts off. With the ignition
 on, the engine off and the vehicle in Park, enable it and open Engine. The parked
 preview sweeps from 6,000 simulated RPM to your Engine speed Alarm and back down.
 Each RPM selects the same picture in either direction. The eighth picture starts
