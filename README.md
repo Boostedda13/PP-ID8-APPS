@@ -35,7 +35,6 @@ The strip defaults to off and requires a
 compatible MHD tune. A highlighted button shows the last command acknowledged
 by the engine controller. Max Cooling On requires a fresh reading above 500 rpm.
 
-The catalog carries the app's source archive. The Store links it
-against the head unit's OAP SDK during installation.
+This branch's `mgu-repo.json` lists the versioned app source and companion files. The Store links the app against the head unit's OAP SDK during installation.
 
-Development notes, source, and tests live in [the PP DATA development folder](https://github.com/Boostedda13/car-apps/tree/main/apps/pp_engine_preview/source).
+Development notes, source, and tests live in [the PP DATA development folder](https://github.com/Boostedda13/car-apps/tree/main/apps/pp_engine_preview/source). See [the release runbook](https://github.com/Boostedda13/car-apps/blob/main/apps/pp_engine_preview/source/docs/WORKFLOW.md) to rebuild and verify these files.
