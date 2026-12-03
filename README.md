@@ -2,7 +2,7 @@
 
 Add `Boostedda13/PP-ID8-APPS` manually as a GitHub source in MGU Store. Follow
 `main` and install **PP DATA** for iDrive 8. The latest published versions
-are PP DATA `0.2.34` and Overlays `0.1.15`. Installing or updating PP DATA also installs the required
+are PP DATA `0.2.35` and Overlays `0.1.15`. Installing or updating PP DATA also installs the required
 PP DATA Overlays companion through the Store. With no saved shortcut layout, one PP DATA
 icon appears centered to the left of Climate Menu. Settings → Overlays lets you replace it
 or set the shortcut count to zero. The app icon, shortcut, and picker thumbnail share the enlarged PP lettering.
@@ -24,6 +24,14 @@ on Display units, or highlight it with the knob and press, to switch between
 Metric and SAE. The row shows the current unit system and the gauges use the new
 units immediately. The outlined **Overlays** button beneath the stack has a
 right-pointing arrow and opens the Overlays settings page.
+
+To test the eight pictures, open regular **Settings** and turn on **Simulate**
+beside **Shift Encouragement**, then open **Engine**. You can leave Shift
+Encouragement off. With a fresh zero-speed reading, the pictures run from one to
+eight and back, changing every half second. Engine RPM, gear and the alarm setting
+do not affect the test. Engine shows a message if it is waiting for vehicle
+speed or playback is paused while moving. Turn Simulate off in Settings to end
+the test. It also starts off each time the app launches.
 
 **Shift Encouragement** starts off. With the ignition
 on, the engine off and the vehicle in Park, enable it and open Engine. The parked
