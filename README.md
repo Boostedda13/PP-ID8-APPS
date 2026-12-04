@@ -2,7 +2,7 @@
 
 Add `Boostedda13/PP-ID8-APPS` manually as a GitHub source in MGU Store. Follow
 `main` and install **PP DATA** for iDrive 8. The latest published versions
-are PP DATA `0.2.35` and Overlays `0.1.15`. Installing or updating PP DATA also installs the required
+are PP DATA `0.2.36` and Overlays `0.1.15`. Installing or updating PP DATA also installs the required
 PP DATA Overlays companion through the Store. With no saved shortcut layout, one PP DATA
 icon appears centered to the left of Climate Menu. Settings → Overlays lets you replace it
 or set the shortcut count to zero. The app icon, shortcut, and picker thumbnail share the enlarged PP lettering.
@@ -25,6 +25,16 @@ Metric and SAE. The row shows the current unit system and the gauges use the new
 units immediately. The outlined **Overlays** button beneath the stack has a
 right-pointing arrow and opens the Overlays settings page.
 
+For the live shift indicator, turn on **Shift Encouragement**, leave **Simulate**
+off, and open **Engine**. Picture 1 appears at 6,000 RPM. The seven intervals
+between 6,000 and the saved Engine speed Alarm are equal. Picture 8 appears at
+that alarm and stays there at higher RPM. As RPM drops, each picture returns at
+the same threshold. The app uses the saved alarm value even when its warning
+display is off. At factory settings the target is 7,200 RPM. The pictures clear
+below 6,000 RPM, if the alarm is set to 6,000 RPM or less, or when the live RPM
+reading expires. The picture sits over the upper-left Engine speed and Boost
+labels, below the MHD strip when enabled.
+
 To test the eight pictures, open regular **Settings** and turn on **Simulate**
 beside **Shift Encouragement**, then open **Engine**. You can leave Shift
 Encouragement off. With a fresh zero-speed reading, the pictures run from one to
@@ -32,15 +42,6 @@ eight and back, changing every half second. Engine RPM, gear and the alarm setti
 do not affect the test. Engine shows a message if it is waiting for vehicle
 speed or playback is paused while moving. Turn Simulate off in Settings to end
 the test. It also starts off each time the app launches.
-
-**Shift Encouragement** starts off. With the ignition
-on, the engine off and the vehicle in Park, enable it and open Engine. The parked
-preview sweeps from 6,000 simulated RPM to your Engine speed Alarm and back down.
-Each RPM selects the same picture in either direction. The eighth picture starts
-at the saved alarm value, even if the alarm is off. With factory settings this is
-7,200 RPM. A threshold of 6,000 RPM or less hides the sequence. The picture covers
-the upper-left Engine speed and Boost labels and moves down with the Engine speed
-box when the MHD strip is enabled. Leave Engine and return to replay.
 
 Settings → Overlays has three equal-width cards for Shortcuts, M Mode, and Shift lights.
 Each choice sits beside its label. Turning the knob visits one card at a time.
