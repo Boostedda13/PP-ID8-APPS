@@ -1,6 +1,6 @@
 {
   "id": "pp_engine_preview",
-  "version": "0.2.42",
+  "version": "0.2.43",
   "title": "PP DATA",
   "description": "Live engine readings, fault diagnostics, and climate-bar shortcuts for iDrive 8. The included Overlays companion shows confirmed seat heat with individual LEDs.",
   "mguHmi": [
@@ -8,7 +8,7 @@
   ],
   "requires": {
     "mgu-deploy": "0.7.5",
-    "pp-data-overlays": "0.1.20"
+    "pp-data-overlays": "0.1.21"
   },
   "needs": [
     "renderer"

@@ -2,19 +2,22 @@
 
 Add `Boostedda13/PP-ID8-APPS` manually as a GitHub source in MGU Store. Follow
 `main` and install **PP DATA** for iDrive 8. The latest published versions
-are PP DATA `0.2.42` and Overlays `0.1.20`. Installing or updating PP DATA also installs the required
+are PP DATA `0.2.43` and Overlays `0.1.21`. Installing or updating PP DATA also installs the required
 PP DATA Overlays companion through the Store. With no saved shortcut layout, one PP DATA
 icon appears centered to the left of Climate Menu. Settings → Overlays lets you replace it
 or set the shortcut count to zero. The app icon, shortcut, and picker thumbnail share the enlarged PP lettering.
-On a four-level seat, Overlays restores the spacing from 0.1.18. While heat is on, four flat
-24 × 8 px blocks sit below the seat icon, with 8 px of trim between them. Each confirmed
-level lights one more block from left to right. The remaining blocks are dim. Seats with
-fewer heat levels show one block per supported level.
 
-On the fifth tap, the overlay clears all four blocks as soon as the car confirms Off.
-The offline test still shows a solid red line when the simulated factory indicator
-stays on through that first Off frame. This release still needs an in-car check.
+Both heated-seat icons show one red block per confirmed level. Each block is 24 × 8 px,
+with 8 px of clear space between neighbors. A single-stage seat shows one block of the
+same size. On a four-level seat the fourth tap lights the fourth block. The fifth tap
+clears all four as soon as the car confirms Off, leaving only the seat icon. Unused
+positions and the area behind the blocks stay transparent.
 
+An offline replay showed that a separate red line underneath either seat can show
+through all three gaps at level four and remain visible briefly at Off. The source of
+the line on the car remains unverified.
+
+Once ClimateMaster identifies a seat, an incomplete reading cannot replace its heat level with one from another service.
 Rapid taps during a pending change are ignored. After a vehicle wake, the companion waits for fresh seat status and retries missing
 firmware artwork.
 PP DATA restores the dashboard after an outside touch when it
