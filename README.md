@@ -2,12 +2,12 @@
 
 Add `Boostedda13/PP-ID8-APPS` manually as a GitHub source in MGU Store. Follow
 `main` and install **PP DATA** for iDrive 8. The latest published versions
-are PP DATA `0.2.39` and Overlays `0.1.17`. Installing or updating PP DATA also installs the required
+are PP DATA `0.2.40` and Overlays `0.1.18`. Installing or updating PP DATA also installs the required
 PP DATA Overlays companion through the Store. With no saved shortcut layout, one PP DATA
 icon appears centered to the left of Climate Menu. Settings → Overlays lets you replace it
 or set the shortcut count to zero. The app icon, shortcut, and picker thumbnail share the enlarged PP lettering.
-Each seat heater covers the thin factory line behind its indicators at every heat level.
-The bars show the confirmed level and clear at Off. Rapid taps during a pending change are
+Each seat heater shows separate bars for its confirmed heat level. At Off, the area
+beneath the seat glyph is transparent, so the native trim is visible. Rapid taps during a pending change are
 ignored. After a vehicle wake, the companion waits for fresh seat status and retries missing
 firmware artwork.
 PP DATA restores the dashboard immediately after an outside touch when it
@@ -54,7 +54,9 @@ Each choice sits beside its label. Turning the knob visits one card at a time.
 Live seat and steering-wheel heat status appears on the climate bar. On supported
 firmware, enable the link to apply ROAD or SPORT from the steering-wheel
 M1 and M2 buttons. After an update, a saved link waits for fresh vehicle state and
-responds to the next confirmed button selection. If you switch off a setup mapped to SPORT
+responds to the next confirmed button selection. After a vehicle wake, Overlays reconnects
+the BMW services if their readings fail to return. The M Mode card shows which service or
+reading it is waiting for. If you switch off a setup mapped to SPORT
 and quickly reselect it, the companion keeps that selection while the preceding ROAD request
 settles. Startup SPORT is a separate option. Select TRACK in BMW M Mode.
 
