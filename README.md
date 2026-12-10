@@ -2,15 +2,16 @@
 
 Add `Boostedda13/PP-ID8-APPS` manually as a GitHub source in MGU Store. Follow
 `main` and install **PP DATA** for iDrive 8. The latest published versions
-are PP DATA `0.2.40` and Overlays `0.1.18`. Installing or updating PP DATA also installs the required
+are PP DATA `0.2.41` and Overlays `0.1.19`. Installing or updating PP DATA also installs the required
 PP DATA Overlays companion through the Store. With no saved shortcut layout, one PP DATA
 icon appears centered to the left of Climate Menu. Settings → Overlays lets you replace it
 or set the shortcut count to zero. The app icon, shortcut, and picker thumbnail share the enlarged PP lettering.
-Each seat heater shows separate bars for its confirmed heat level. At Off, the area
-beneath the seat glyph is transparent, so the native trim is visible. Rapid taps during a pending change are
-ignored. After a vehicle wake, the companion waits for fresh seat status and retries missing
+On a four-level seat, the four LEDs below the seat glyph are all unlit at Off.
+Each confirmed level lights one more LED from left to right, up to all four at maximum heat.
+Unlit LEDs stay dim. Seats with fewer heat levels show one LED per supported level.
+Rapid taps during a pending change are ignored. After a vehicle wake, the companion waits for fresh seat status and retries missing
 firmware artwork.
-PP DATA restores the dashboard immediately after an outside touch when it
+PP DATA restores the dashboard after an outside touch when it
 still has focus. The factory Home and Climate Menu keep their normal behavior.
 Restart iDrive if the Store lists a restart as pending.
 
@@ -50,7 +51,7 @@ speed or playback is paused while moving. Turn Simulate off in Settings to end
 the test. It also starts off each time the app launches.
 
 Settings → Overlays has three equal-width cards for Shortcuts, M Mode, and Shift lights.
-Each choice sits beside its label. Turning the knob visits one card at a time.
+Turn the knob to focus each enabled control in card order, then press to select it.
 Live seat and steering-wheel heat status appears on the climate bar. On supported
 firmware, enable the link to apply ROAD or SPORT from the steering-wheel
 M1 and M2 buttons. After an update, a saved link waits for fresh vehicle state and
@@ -74,9 +75,8 @@ Engine displays the gear number first, for example `8D`, and uses a fallback
 for recognized ZF 8HP variants. Fuel & Air shows live fuel flow and samples
 its charts while the tab is open. Fault Codes runs a manual scan and displays the
 last saved count. Clearing requires confirmation and a stationary vehicle
-with the engine off. The compact Settings panel sits at the lower left and
-offers Metric or SAE units, gauge maxima, and optional warning and alarm
-thresholds.
+with the engine off. In Settings, the gauge table on the left contains the
+maximum, warning, and alarm values. Display units is on the right.
 
 Enable **MHD strip** in Settings to show one-tap Map, Exhaust and Max Cooling
 controls above the Engine gauges. Touch or use the knob to select them.
@@ -84,6 +84,6 @@ The strip defaults to off and requires a
 compatible MHD tune. A highlighted button shows the last command acknowledged
 by the engine controller. Max Cooling On requires a fresh reading above 500 rpm.
 
-This branch's `mgu-repo.json` lists the versioned app source and companion files. The Store links the app against the head unit's OAP SDK during installation.
+This branch’s `mgu-repo.json` tells the Store where to find the versioned app archive under `apps/` and the companion manifest under `native/pp-data-overlays/`. The Store links the app against the head unit’s OAP SDK during installation.
 
-Development notes, source, and tests live in [the PP DATA development folder](https://github.com/Boostedda13/car-apps/tree/main/apps/pp_engine_preview/source). See [the release runbook](https://github.com/Boostedda13/car-apps/blob/main/apps/pp_engine_preview/source/docs/WORKFLOW.md) to rebuild and verify these files.
+The development repository contains the source, build instructions, and offline regression checks for seat overlays, M Mode, and Simulate. [Development source](https://github.com/Boostedda13/car-apps/tree/main/apps/pp_engine_preview/source) · [Release runbook](https://github.com/Boostedda13/car-apps/blob/main/apps/pp_engine_preview/source/docs/WORKFLOW.md) · [Regression checks](https://github.com/Boostedda13/car-apps/blob/main/apps/pp_engine_preview/source/docs/WORKFLOW.md#replay-reported-regressions-before-release)
