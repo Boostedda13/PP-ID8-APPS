@@ -2,26 +2,14 @@
 
 Add `Boostedda13/PP-ID8-APPS` manually as a GitHub source in MGU Store. Follow
 `main` and install **PP DATA** for iDrive 8. The latest published versions
-are PP DATA `0.2.44` and Overlays `0.1.22`. Installing or updating PP DATA also installs the required
+are PP DATA `0.2.45` and Overlays `0.1.23`. Installing or updating PP DATA also installs the required
 PP DATA Overlays companion through the Store. With no saved shortcut layout, one PP DATA
 icon appears centered to the left of Climate Menu. Settings → Overlays lets you replace it
 or set the shortcut count to zero. The app icon, shortcut, and picker thumbnail share the enlarged PP lettering.
 
-The PP companion draws one red block per confirmed seat heat level. Each block is 24 × 8 px,
-with 8 px of clear space between neighbors. A single-stage seat shows one block of the
-same size. On a four-level seat the fourth tap lights the fourth block. The fifth tap
-clears all four from the PP surface as soon as the car confirms Off. Unused positions
-and the area behind the blocks stay transparent.
+With the car parked and both seat heaters Off, open **PP DATA → Settings → Overlays → Seat LED setup → Save seat background**. Wait for **Seat LED background saved**. Repeat after changing the climate-bar theme.
 
-**Open display issue.** An on-dash photo shows a continuous red line joining the four
-driver-side blocks along their upper edge. The same line on the passenger side and a
-flash on the fifth tap have also been reported. A six-pixel-high underline at the BMW
-seat position reproduces the shape in replay. PP drawing over a fully lit three-stage Iterio
-seat indicator gives the same result. The source on the affected car remains unconfirmed.
-[Fourth-tap drawing audit](https://github.com/Boostedda13/car-apps/blob/main/apps/pp_engine_preview/source/docs/HEATED-SEAT-DRAWING.md)
-
-Overlays 0.1.22 fixes a separate input issue. If a heat provider changes between touch-down
-and release, PP discards that press, even if the displayed level stayed the same.
+Overlays 0.1.23 fixes the reproduced solid line on taps three and four by restoring each seat's actual background between the 24 × 8 px red LEDs. Setup takes one local screen sample and stores only the trim under each seat. If IterioDev Overlays is installed, setup also hides its two seat-heating buttons. The saved background is reused after restarting the car. The physical dash still needs confirmation. [Drawing and verification](https://github.com/Boostedda13/car-apps/blob/main/apps/pp_engine_preview/source/docs/HEATED-SEAT-DRAWING.md)
 
 Once ClimateMaster identifies a seat, an incomplete reading cannot replace its heat level with one from another service.
 Rapid taps during a pending change are ignored. After a vehicle wake, the companion waits for fresh seat status and retries missing
