@@ -20,6 +20,11 @@ const SEAT_LED_Y = 99;
 const SEAT_LED_WIDTH = 24;
 const SEAT_LED_HEIGHT = 8;
 const SEAT_LED_GAP = 8;
+const SEAT_LEDS = 4;
+const SEAT_STRIP_WIDTH = SEAT_LEDS * (SEAT_LED_WIDTH + SEAT_LED_GAP) - SEAT_LED_GAP;
+// The opaque strip stays this long after a seat tap or a change of heat level, so nothing
+// drawn underneath can show while the car and the display settle.
+const SEAT_COVER_MS = 3200;
 
 function hitAreas(count, climate = {}) {
     const areas = positions(FULL, count).map((x, key) => ({ key, x: x + 4, y: 13, w: BUTTON_W - 8, h: HEIGHT - 26 }));
@@ -45,15 +50,26 @@ function clockJumped(now, previous) {
     return now < previous || now - previous > 10000;
 }
 
-function drawControl(record, box, slot, heat, pictures, picture, pressed) {
+function isSeat(key) {
+    return typeof key === 'string' && key !== 'driver.wheel';
+}
+
+function drawControl(record, box, slot, heat, pictures, picture, pressed, covered) {
     const { x, y, w } = box;
     if (typeof box.key === 'string') {
         if (!pictures || !heat) return;
         if (box.key !== 'driver.wheel') {
             record.image(pictures[heat.level > 0 ? 1 : 0], x + 84 - OEM_SIZE / 2, y + 55 - OEM_SIZE / 2, OEM_SIZE, OEM_SIZE);
-            for (let i = 0; i < Math.min(4, heat.level); i++) {
-                const left = x + i * (SEAT_LED_WIDTH + SEAT_LED_GAP);
-                record.fillRect(left, y + SEAT_LED_Y, SEAT_LED_WIDTH, SEAT_LED_HEIGHT, OVERLAY_COLORS.strip.heat);
+            if (!(heat.level > 0) && !covered) return;
+            // The LED strip is this overlay's own. Paint every pixel of it, so the LEDs
+            // drawn here are the only thing that can show in it.
+            const top = y + SEAT_LED_Y;
+            record.fillRect(x, top, SEAT_STRIP_WIDTH, SEAT_LED_HEIGHT, OVERLAY_COLORS.strip.heatStrip);
+            if (!(heat.level > 0)) return;
+            const leds = Math.min(SEAT_LEDS, heat.max);
+            for (let i = 0; i < leds; i++) {
+                record.fillRect(x + i * (SEAT_LED_WIDTH + SEAT_LED_GAP), top, SEAT_LED_WIDTH, SEAT_LED_HEIGHT,
+                    i < heat.level ? OVERLAY_COLORS.strip.heat : OVERLAY_COLORS.strip.heatTrack);
             }
             return;
         }
@@ -87,7 +103,8 @@ function paint(record, slots, areas, pressed, climate = {}, icons = {}, appIcons
     return record;
 }
 
-function startStrip(createClient, onGesture, onStatus, clock = Date.now, heatRevision = () => undefined) {
+function startStrip(createClient, onGesture, onStatus, clock = Date.now, heatRevision = () => undefined,
+    heatPending = () => false, onSeatShown = () => {}) {
     const controls = new Map();
     let bootUntil = clock() + 15000;
     let previousTick = clock();
@@ -98,6 +115,8 @@ function startStrip(createClient, onGesture, onStatus, clock = Date.now, heatRev
     let appIcons = [];
     let status;
     let closed = false;
+    // A timed hold belongs to the seat. It is kept while the seat has no surface.
+    const holds = new Map();
 
     function report() {
         if (closed) return;
@@ -107,15 +126,27 @@ function startStrip(createClient, onGesture, onStatus, clock = Date.now, heatRev
         if (value !== status) { status = value; onStatus(value); }
     }
 
+    // At Off the seat's strip is painted while its heat request is with the car, and while a
+    // tap or the Off report settles.
+    function coverShown(control, now) {
+        const key = control.box.key;
+        const heat = climate[key];
+        return isSeat(key) && !!heat && !(heat.level > 0) && (heatPending(key) || now < control.coverUntil);
+    }
+
     function frame(control, now = clock()) {
         const { client, record, box } = control;
-        if (closed || !control.visible || !client.ready || awaitingRenderer(client)) return;
+        if (closed || !control.visible || !client.ready) return;
+        const cover = coverShown(control, now);
+        if (cover !== control.cover) control.dirty = true;
+        if (awaitingRenderer(client)) return;
         if (control.dirty) {
             const key = box.key;
             const heat = climate[key];
             record.reset().clear();
             drawControl(record, { key, x: 0, y: 0, w: box.w },
-                slots[key], heat, icons[key], appIcons[key], !!control.gesture);
+                slots[key], heat, icons[key], appIcons[key], !!control.gesture, cover);
+            control.cover = cover;
             control.dirty = false;
         } else if (now - control.lastFrame < 1600) {
             return;
@@ -136,8 +167,8 @@ function startStrip(createClient, onGesture, onStatus, clock = Date.now, heatRev
     }
 
     function pressChanged(control) {
-        // A seat's glyph and bars change only on a confirmed report. Leave the next frame free for it.
-        if (typeof control.box.key === 'string' && control.box.key !== 'driver.wheel') return;
+        // A seat's glyph and LEDs change only on a confirmed report. Leave the next frame free for it.
+        if (isSeat(control.box.key)) return;
         control.dirty = true;
         frame(control);
     }
@@ -160,6 +191,7 @@ function startStrip(createClient, onGesture, onStatus, clock = Date.now, heatRev
             control.shownAt = now;
             control.dirty = true;
             frame(control, now);
+            if (isSeat(box.key)) onSeatShown(box.key);
         } else {
             control.frameData = control.presentedData = null;
             cancel(control);
@@ -177,6 +209,8 @@ function startStrip(createClient, onGesture, onStatus, clock = Date.now, heatRev
         const control = { box, client, record: new Recorder(box.w, box.h), dirty: true,
             visible: false, status: initialStatus, lastFrame: -Infinity, openedAt: clock(),
             handshakeAt: null, blockedAt: null, gesture: null, frameData: null, presentedData: null,
+            cover: false, coverUntil: holds.has(box.key) ? holds.get(box.key) : -Infinity,
+            level: isSeat(box.key) && climate[box.key] ? climate[box.key].level : null,
             data: JSON.stringify(typeof box.key === 'string' ? climate[box.key] : slots[box.key]) };
         controls.set(box.key, control);
         const current = () => !closed && controls.get(box.key) === control;
@@ -247,7 +281,11 @@ function startStrip(createClient, onGesture, onStatus, clock = Date.now, heatRev
                 if (phase === 'move' && inside) return;
                 cancel(control);
                 if (phase === 'up' && inside && press.revision === heatRevision(box.key)) {
-                    onGesture(box.key, press.held);
+                    // A heat request is on its way. Cover the strip before its result can show underneath.
+                    if (onGesture(box.key, press.held) === true && isSeat(box.key)) {
+                        control.coverUntil = now + SEAT_COVER_MS;
+                        frame(control, now);
+                    }
                 }
             }
         }
@@ -259,6 +297,7 @@ function startStrip(createClient, onGesture, onStatus, clock = Date.now, heatRev
 
     function remove(key, control) {
         controls.delete(key);
+        holds.set(key, control.coverUntil);
         control.visible = false;
         cancel(control);
         control.client.claim([]);
@@ -305,8 +344,10 @@ function startStrip(createClient, onGesture, onStatus, clock = Date.now, heatRev
     function beginWake(now) {
         previousTick = now;
         bootUntil = now + 15000;
+        holds.clear();
         for (const control of controls.values()) {
             control.openedAt = now;
+            control.coverUntil = -Infinity;
             setVisible(control, now);
         }
     }
@@ -331,6 +372,11 @@ function startStrip(createClient, onGesture, onStatus, clock = Date.now, heatRev
     }, 800);
 
     return {
+        // True while this strip has told the renderer to show this control's surface.
+        shown(key) {
+            const control = controls.get(key);
+            return !!control && control.visible;
+        },
         setAppIcons(value) { appIcons = value; refreshPictures(); },
         setHeatIcons(value) { icons = value; refreshPictures(); },
         dropImage(image) {
@@ -358,6 +404,10 @@ function startStrip(createClient, onGesture, onStatus, clock = Date.now, heatRev
                 }
                 control.box = box;
                 if (moved && control.status === 'ready') place(control);
+                if (isSeat(key) && climate[key].level !== control.level) {
+                    control.level = climate[key].level;
+                    control.coverUntil = clock() + SEAT_COVER_MS;
+                }
                 const data = JSON.stringify(typeof key === 'string' ? climate[key] : slots[key]);
                 if (data !== control.data) {
                     control.data = data;

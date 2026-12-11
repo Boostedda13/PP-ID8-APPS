@@ -8,25 +8,26 @@ const { promisify } = require('util');
 const lstat = promisify(fs.lstat);
 const SOCKET = '/run/iteriodev-overlays/ctl.sock';
 const SEATS = ['driver.heat', 'passenger.heat'];
+const CHOICES = ['auto', 'on', 'off'];
 const TIMEOUT_MS = 2500;
 const active = new Set();
 
-function seatChoices(reply) {
-    const state = reply && reply.state;
-    const settings = state && state.settings;
-    const seats = state && state.car && state.car.seats;
-    if (!settings || typeof settings.seats !== 'boolean' || !settings.show || !seats ||
-        !Array.isArray(state.slots) || state.slots.length !== 4 || !SEATS.every(key => {
-            const seat = seats[key.split('.')[0]];
-            return seat && typeof seat.heat === 'boolean' && ['auto', 'on', 'off'].includes(settings.show[key]);
-        })) {
+// The other tool's button on the screen spot where this service draws each seat. Set to a
+// right-hand drive car, that tool draws its two seats on each other's spots.
+function seatButtons(reply) {
+    const settings = reply && reply.state && reply.state.settings;
+    const show = settings && settings.show;
+    // Only the two seat choices and the side are used. A status without them is not acted on.
+    if (!show || typeof show !== 'object' || !SEATS.every(key => CHOICES.includes(show[key]))) {
         throw new Error('Unexpected reply from IterioDev Overlays');
     }
-    return settings.show;
+    const [driver, passenger] = settings.side === 'right' ? [SEATS[1], SEATS[0]] : SEATS;
+    return { show, theirs: { [SEATS[0]]: driver, [SEATS[1]]: passenger } };
 }
 
-// Called once from explicit seat setup. Iterio's "hide" operation affects its whole strip.
-// Its per-seat preference update is persistent and shares no vehicle-command endpoint.
+// Switches the other tool's button off on the spot of each seat given, and answers with the buttons
+// it switched off as that tool names them. The choice is stored by that tool, applies to that
+// button alone and sends nothing to the car.
 async function hideIterioSeatButtons(keys, options = {}) {
     if (!Array.isArray(keys) || !keys.length || keys.some(key => !SEATS.includes(key))) {
         throw new Error('Seat setup requires supported heated-seat buttons');
@@ -56,25 +57,28 @@ async function hideIterioSeatButtons(keys, options = {}) {
                 finished = true;
                 clearTimeout(timer);
                 client.destroy();
+                // That tool may still apply a change it was sent. The failure names the buttons asked for.
+                if (error && phase === 'confirm') error = new Error(error.message + '; asked to switch off ' + changed.join(', '));
                 if (error) reject(error);
                 else resolve({ present: true, changed });
             }
             function receive(line) {
-                const choices = seatChoices(JSON.parse(line));
+                const { show: choices, theirs } = seatButtons(JSON.parse(line));
                 if (phase === 'hello') {
                     // The tool sends an unsolicited snapshot as soon as it accepts the socket.
                     phase = 'read';
                     client.write('{"op":"get"}\n');
                 } else if (phase === 'read') {
                     const show = {};
+                    changed = [];
                     for (const key of new Set(keys)) {
                         // An auto seat with no current provider can return after wake.
                         // Persist the choice even when Iterio's climate strip is currently disabled.
-                        if (choices[key] !== 'off' && (!options.isReady || options.isReady(key))) {
-                            show[key] = 'off';
+                        if (choices[theirs[key]] !== 'off' && (!options.isReady || options.isReady(key))) {
+                            show[theirs[key]] = 'off';
+                            changed.push(theirs[key]);
                         }
                     }
-                    changed = Object.keys(show);
                     if (!changed.length) return finish();
                     phase = 'confirm';
                     client.write(JSON.stringify({ op: 'set', settings: { show } }) + '\n');

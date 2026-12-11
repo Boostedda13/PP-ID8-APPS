@@ -31,6 +31,17 @@ const APP_START_SETTLE_MS = 2000;
 const APP_SWITCH_SETTLE_MS = 300;
 const HEAT_KEYS = ['driver.heat', 'passenger.heat', 'driver.wheel'];
 const ICON_RETRY_MS = 5000;
+// The Settings page waits four seconds for an answer. Its request to the other overlay tool may
+// take 2.5 of them, and no more than is left of 3.5 from its arrival. A check running in front of it gets one.
+const SEAT_CHECK_MS = 1000;
+const SEAT_REQUEST_MS = 2500;
+const SEAT_REPLY_MS = 3500;
+
+// Milliseconds as timers count them. Setting the car's clock does not move them.
+function monotonic() {
+    const [seconds, nanos] = process.hrtime();
+    return seconds * 1000 + nanos / 1000000;
+}
 
 function createPreviewQueue(load, send) {
     let request = null;
@@ -387,6 +398,65 @@ async function run() {
         controller.climate(supported);
     }
 
+    // One request at a time reaches the other overlay tool. A request nobody waits for any more is not
+    // sent, and one with a time to answer by gets what is left of it when its turn comes.
+    let seatWork = Promise.resolve();
+    function hideSeats(keys, isReady, timeoutMs, answerBy = Infinity) {
+        const work = seatWork.then(() => {
+            if (!keys.some(isReady)) return { present: false, changed: [] };
+            const limit = Math.min(timeoutMs, answerBy - monotonic());
+            if (!(limit > 0)) throw new Error('IterioDev Overlays did not confirm seat setup');
+            return hideIterioSeatButtons(keys, { isReady, timeoutMs: limit });
+        });
+        seatWork = work.catch(() => {});
+        return work;
+    }
+
+    // This service draws its own seat buttons. A second tool drawing the same seats puts its
+    // level line under or over these LEDs, so its button stays off wherever one of these is on the screen.
+    const onScreen = (key) => !stopping && !!strip && strip.shown(key);
+    const switchedOff = (buttons) => console.info('PP DATA Overlays switched off IterioDev seat buttons: ' + buttons.join(', '));
+    let guardDue = false;
+    let guarding = false;
+    let guardAgain = false;
+    let guardNote = '';
+    // The journal says what a check found at the other tool, once for as long as it stays the same.
+    function note(found, failed) {
+        if (found !== guardNote && !stopping) {
+            if (failed) console.warn('PP DATA IterioDev seat buttons:', found);
+            else console.info('PP DATA Overlays: ' + found);
+        }
+        guardNote = found;
+    }
+    async function guardSeatButtons() {
+        // The strip shows one surface after the other. Seat buttons that appear together are checked together.
+        if (guardDue) return;
+        guardDue = true;
+        await null;
+        guardDue = false;
+        const keys = SEATS.filter(onScreen);
+        if (!keys.length) return;
+        if (guarding) { guardAgain = true; return; }
+        guarding = true;
+        // A button found on is left alone when its seat has gone from the screen meanwhile.
+        let left = false;
+        const stillShown = (key) => {
+            const shown = onScreen(key);
+            if (!shown) left = true;
+            return shown;
+        };
+        try {
+            const result = await hideSeats(keys, stillShown, SEAT_CHECK_MS);
+            if (result.changed.length) {
+                switchedOff(result.changed);
+                guardNote = 'IterioDev seat buttons are already off';
+            } else if (!left) note(result.present ? 'IterioDev seat buttons are already off' : 'IterioDev Overlays is not running');
+        } catch (error) {
+            note(error.message, true);
+        } finally { guarding = false; }
+        if (guardAgain) { guardAgain = false; guardSeatButtons(); }
+    }
+
     async function discoverIcons() {
         if (stopping || scanningIcons) return;
         const keys = HEAT_KEYS.filter((key) => confirmedHeat[key] && !heatIcons[key] && !delayedIcons.has(key));
@@ -436,22 +506,25 @@ async function run() {
         }
         rendererRetry = null;
         strip = startStrip(() => new RenderClient(APP, console, { mode: 'layer', kit: record, socket: '/run/mgu-render/render.sock' }), (key, held) => {
-            if (typeof key === 'number') controller.gesture(key, held);
-            else climate.tap(key);
-        }, controller.status, Date.now, climate.revision);
+            // The strip covers a seat's LED strip as soon as its heat request has been sent.
+            if (typeof key !== 'number') return climate.tap(key);
+            controller.gesture(key, held);
+            return false;
+        }, (status) => controller.status(status), Date.now, climate.revision, climate.pending, guardSeatButtons);
         strip.setHeatIcons(heatIcons);
         controller.status('connecting');
     }
 
     async function hideSeatButtons(isCurrent) {
         try {
-            const result = await hideIterioSeatButtons(SEATS, { isReady: isCurrent });
+            const result = await hideSeats(SEATS, isCurrent, SEAT_REQUEST_MS, monotonic() + SEAT_REPLY_MS);
             let notice = 'IterioDev seat buttons hidden';
             if (!result.present) notice = 'IterioDev Overlays is not running';
             else if (!result.changed.length) notice = 'No active IterioDev seat buttons';
+            else switchedOff(result.changed);
             return { state: Object.assign(controller.view(), { notice }) };
         } catch (error) {
-            console.warn('PP DATA IterioDev seat buttons:', error.message);
+            if (!stopping) console.warn('PP DATA IterioDev seat buttons:', error.message);
             return { error: 'Could not confirm IterioDev seat button settings' };
         }
     }
@@ -559,7 +632,7 @@ async function run() {
     climate.start();
     mModeTransport.start();
     // Leave the strip independent of the app. The socket remains root-only until PP DATA is installed.
-    const owners = setInterval(updateOwner, 5000);
+    const owners = setInterval(() => { updateOwner(); guardSeatButtons(); }, 5000);
     updateOwner().then(() => controller.catalog()).catch(() => {});
 
     function stop() {

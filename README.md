@@ -2,14 +2,14 @@
 
 Add `Boostedda13/PP-ID8-APPS` manually as a GitHub source in MGU Store. Follow
 `main` and install **PP DATA** for iDrive 8. The latest published versions
-are PP DATA `0.2.47` and Overlays `0.1.25`. Installing or updating PP DATA also installs the required
+are PP DATA `0.2.48` and Overlays `0.1.26`. Installing or updating PP DATA also installs the required
 PP DATA Overlays companion through the Store. With no saved shortcut layout, one PP DATA
 icon appears centered to the left of Climate Menu. Settings → Overlays lets you replace it
 or set the shortcut count to zero. The app icon, shortcut, and picker thumbnail share the enlarged PP lettering.
 
-Each confirmed heat level adds one red LED. The gaps and unused positions are fully transparent, and the fifth tap clears all LEDs on a four-level seat. The overlay no longer uses saved backgrounds.
+Each seat button paints its own LED strip. While heat is on, the strip is a dark band with one LED per level the seat has: red for each confirmed level, dark gray for the rest. Each tap lights one more LED. The fifth tap turns every LED off on a four-level seat, and about three seconds later the strip is clear. The overlay uses no saved backgrounds.
 
-If IterioDev Overlays also draws seat buttons, select **PP DATA → Settings → Overlays → Hide IterioDev seat buttons**. A factory iDrive heat indicator can still show through the transparent gaps. [Drawing and verification](https://github.com/Boostedda13/car-apps/blob/main/apps/pp_engine_preview/source/docs/HEATED-SEAT-DRAWING.md)
+Only one tool may draw a seat button. While one of its seat buttons is on the screen, the companion keeps IterioDev Overlays’ button on that spot switched off. **PP DATA → Settings → Overlays → Hide IterioDev seat buttons** switches off both of that tool’s seat buttons at once. How the dark strip looks on the dash still needs confirmation on the car. [Drawing and verification](https://github.com/Boostedda13/car-apps/blob/main/apps/pp_engine_preview/source/docs/HEATED-SEAT-DRAWING.md)
 
 Once ClimateMaster identifies a seat, an incomplete reading cannot replace its heat level with one from another service.
 Rapid taps during a pending change are ignored. After a vehicle wake, the companion waits for fresh seat status and retries missing
