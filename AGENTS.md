@@ -1,6 +1,6 @@
 # PP DATA personal Store
 
-This repository serves the manually added `Boostedda13/PP-ID8-APPS` GitHub Branch source on `main`. It contains only approved PP DATA releases and the required PP DATA Overlays companion. Preserve the root README, current package IDs, and prior versioned archives.
+This repository serves the manually added `Boostedda13/PP-ID8-APPS` GitHub Branch source on `main`. It contains only approved PP DATA releases and the required PP DATA Overlays companion. Preserve the root README and current package IDs. Keep the ten newest versioned archives in `apps/pp_engine_preview/` and remove older ones from the branch when publishing: MGU Store refuses a source whose branch download is larger than 64 MiB (`More than expected 67108864 bytes`), and each archive is about 4 MB. Every removed archive stays in this repository's history.
 
 Develop, test, and build in [Boostedda13/car-apps/apps/pp_engine_preview/source](https://github.com/Boostedda13/car-apps/tree/main/apps/pp_engine_preview/source). Generate branch staging files with the builder and follow [the release runbook](https://github.com/Boostedda13/car-apps/blob/main/apps/pp_engine_preview/source/docs/WORKFLOW.md#publish-to-the-personal-store).
 
