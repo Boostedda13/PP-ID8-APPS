@@ -7,15 +7,17 @@ PP DATA Overlays companion through the Store. With no saved shortcut layout, one
 icon appears centered to the left of Climate Menu. Settings → Overlays lets you replace it
 or set the shortcut count to zero. The app icon, shortcut, and picker thumbnail share the enlarged PP lettering.
 
-Both heated-seat icons show one red block per confirmed level. Each block is 24 × 8 px,
+The PP companion draws one red block per confirmed seat heat level. Each block is 24 × 8 px,
 with 8 px of clear space between neighbors. A single-stage seat shows one block of the
 same size. On a four-level seat the fourth tap lights the fourth block. The fifth tap
-clears all four as soon as the car confirms Off, leaving only the seat icon. Unused
-positions and the area behind the blocks stay transparent.
+clears all four from the PP surface as soon as the car confirms Off. Unused positions
+and the area behind the blocks stay transparent.
 
-An offline replay showed that a separate red line underneath either seat can show
-through all three gaps at level four and remain visible briefly at Off. The source of
-the line on the car remains unverified.
+**Open display issue.** An on-dash photo shows a continuous red line joining the four
+driver-side blocks along their upper edge. The same line on the passenger side and a
+flash on the fifth tap have also been reported. A six-pixel-high underline at the BMW
+seat position reproduces the shape in replay. Its source on the affected car is still
+unconfirmed. [Investigation and field status](https://github.com/Boostedda13/car-apps/blob/main/apps/pp_engine_preview/source/docs/HANDOFF.md#heated-seat-release-status)
 
 Once ClimateMaster identifies a seat, an incomplete reading cannot replace its heat level with one from another service.
 Rapid taps during a pending change are ignored. After a vehicle wake, the companion waits for fresh seat status and retries missing
