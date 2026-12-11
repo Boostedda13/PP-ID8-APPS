@@ -2,14 +2,14 @@
 
 Add `Boostedda13/PP-ID8-APPS` manually as a GitHub source in MGU Store. Follow
 `main` and install **PP DATA** for iDrive 8. The latest published versions
-are PP DATA `0.2.46` and Overlays `0.1.24`. Installing or updating PP DATA also installs the required
+are PP DATA `0.2.47` and Overlays `0.1.25`. Installing or updating PP DATA also installs the required
 PP DATA Overlays companion through the Store. With no saved shortcut layout, one PP DATA
 icon appears centered to the left of Climate Menu. Settings → Overlays lets you replace it
 or set the shortcut count to zero. The app icon, shortcut, and picker thumbnail share the enlarged PP lettering.
 
-With the car parked and both seat heaters Off, open **PP DATA → Settings → Overlays → Seat LED setup → Save seat background**. Wait for **Seat LED background saved**. Repeat after changing the climate-bar theme.
+Each confirmed heat level adds one red LED. The gaps and unused positions are fully transparent, and the fifth tap clears all LEDs on a four-level seat. The overlay no longer uses saved backgrounds.
 
-Overlays 0.1.24 replaces the seat-background capture that failed on the dash in 0.1.23. Setup uses BMW’s stock screen grabber and saves the local trim under each seat. This trim fills the gaps between the 24 × 8 px red LEDs at levels two, three and four. If IterioDev Overlays is installed, setup also hides its two seat-heating buttons. The saved background is reused after restarting the car. The physical dash still needs confirmation. [Drawing and verification](https://github.com/Boostedda13/car-apps/blob/main/apps/pp_engine_preview/source/docs/HEATED-SEAT-DRAWING.md)
+If IterioDev Overlays also draws seat buttons, select **PP DATA → Settings → Overlays → Hide IterioDev seat buttons**. A factory iDrive heat indicator can still show through the transparent gaps. [Drawing and verification](https://github.com/Boostedda13/car-apps/blob/main/apps/pp_engine_preview/source/docs/HEATED-SEAT-DRAWING.md)
 
 Once ClimateMaster identifies a seat, an incomplete reading cannot replace its heat level with one from another service.
 Rapid taps during a pending change are ignored. After a vehicle wake, the companion waits for fresh seat status and retries missing
