@@ -1,8 +1,8 @@
 # PP-ID8-APPS
 
-Add `Boostedda13/PP-ID8-APPS` manually as a GitHub source in MGU Store. Follow
-`main` and install **PP DATA** for iDrive 8. The latest published versions
-are PP DATA `0.2.48` and Overlays `0.1.26`. Installing or updating PP DATA also installs the required
+In MGU Store, add `https://github.com/Boostedda13/PP-ID8-APPS/tree/main`
+as the GitHub source and install **PP DATA** for iDrive 8. The current versions
+are PP DATA `0.2.49` and Overlays `0.1.26`. Installing or updating PP DATA also installs the required
 PP DATA Overlays companion through the Store. With no saved shortcut layout, one PP DATA
 icon appears centered to the left of Climate Menu. Settings → Overlays lets you replace it
 or set the shortcut count to zero. The app icon, shortcut, and picker thumbnail share the enlarged PP lettering.
@@ -35,9 +35,9 @@ right-pointing arrow and opens the Overlays settings page.
 For the live shift indicator, turn on **Shift Encouragement** in regular Settings.
 Set **Start RPM** and **Optimal shift point RPM**, then leave **Simulate** off and open
 **Engine**. Choose whole RPM from 1 through 12,000 with Optimal above Start.
-The first of ten pictures appears at Start RPM. Each of the next nine pictures
-begins at an equal interval, with the two printed up-arrows appearing on the
-final picture at the optimal RPM. For example, a start of 5,400 and an optimal point
+The first of the original eight pictures appears at Start RPM. The other seven
+begin at equal intervals. The last picture has a single up-arrow and holds at
+the optimal RPM and above. For example, a start of 5,800 and an optimal point
 of 7,200 puts the pictures 200 RPM apart. Falling RPM follows the same thresholds.
 The picture clears below Start RPM or when the live reading expires. You can
 change the Engine speed warning and alarm separately. A new installation starts
@@ -45,13 +45,19 @@ at 6,000 and 7,200 RPM. On upgrade, a valid previous Engine speed alarm above
 6,000 initializes Optimal, including an alarm that was Off or a default derived
 from the old gauge maximum and active warning.
 
-To test the ten pictures, open regular **Settings** and turn on **Simulate**
+To test the eight pictures, open regular **Settings** and turn on **Simulate**
 beside **Shift Encouragement**, then open **Engine**. You can leave Shift
 Encouragement off. With a fresh zero-speed reading, the pictures run from one to
-ten and back, changing every half second. Engine RPM, gear and the alarm setting
+eight and back, changing every half second. Engine RPM, gear and the alarm setting
 do not affect the test. Engine shows a message if it is waiting for vehicle
 speed or playback is paused while moving. Turn Simulate off in Settings to end
 the test. It also starts off each time the app launches.
+
+Fault Codes matches descriptions by the reporting control unit and uses
+its exact diagnostic variant when available. It includes built-in summaries
+for 48 distinct codes. To expand coverage, PP DATA can read a private
+coding-tool export or a compatible diagnostic catalog on the head unit.
+[Supported formats and placement](https://github.com/Boostedda13/car-apps/blob/main/apps/pp_engine_preview/source/docs/WORKFLOW.md#fault-description-catalogs)
 
 Settings → Overlays has three equal-width cards for Shortcuts, M Mode, and Shift lights.
 Turn the knob to focus each enabled control in card order, then press to select it.
