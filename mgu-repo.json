@@ -3,8 +3,16 @@
   "apps": {
     "path": "apps/*",
     "build": {
-      "node": "tools/prebuilt.js",
-      "output": "{dir}/{id}@{version}.tgz"
+      "python": "tools/store-fault-catalog.py",
+      "args": [
+        "{dir}/{id}@{version}.tgz"
+      ],
+      "shared": [
+        "tools/prepare-fault-catalog.py"
+      ],
+      "network": [
+        "pp_engine_preview"
+      ]
     },
     "uninstallable": true
   },
