@@ -2,7 +2,7 @@
 
 In MGU Store, add `https://github.com/Boostedda13/PP-ID8-APPS/tree/main`
 as the GitHub source and install **PP DATA** for iDrive 8. The current versions
-are PP DATA `0.2.50` and Overlays `0.1.27`. Installing or updating PP DATA also installs the required
+are PP DATA `0.2.51` and Overlays `0.1.27`. Installing or updating PP DATA also installs the required
 PP DATA Overlays companion through the Store. With no saved shortcut layout, one PP DATA
 icon appears centered to the left of Climate Menu. Settings → Overlays lets you replace it
 or set the shortcut count to zero. The app icon, shortcut, and picker thumbnail share the enlarged PP lettering.
@@ -34,9 +34,7 @@ right-pointing arrow and opens the Overlays settings page.
 
 With **Español** enabled, **Engine** shows **Jomar's** beside the full green
 G80 thumbnail. The optional **MHD strip** shows the DME response to Map,
-Exhaust, and Max Cooling commands. DME software `00005D55` supports an
-active-map check when Engine opens. Reopen Engine to refresh it after a
-change through MHD's own menu.
+Exhaust, and Max Cooling commands at the far right of the strip. Unselected choices have a visible outline. On DME software `00005D55`, Engine checks the active map when opened and retries if the first reply is missed. An identified unsupported DME shows **Read unavailable**. Reopen Engine to refresh after a change through MHD’s own menu.
 [Compatibility and validation](https://github.com/Boostedda13/car-apps/blob/main/apps/pp_engine_preview/source/docs/HANDOFF.md#mhd-map-readback-and-command-feedback)
 
 For the live shift indicator, turn on **Shift Encouragement** in regular Settings.
@@ -97,8 +95,7 @@ maximum, warning, and alarm values. Display units is on the right.
 Enable **MHD strip** in Settings to show one-tap Map, Exhaust and Max Cooling
 controls above the Engine gauges. Touch or use the knob to select them.
 The strip defaults to off and requires a
-compatible MHD tune. A highlighted button shows the last command acknowledged
-by the engine controller. Max Cooling On requires a fresh reading above 500 rpm.
+compatible MHD tune. A highlighted button shows the map read from the DME or the last choice it acknowledged for that group. Max Cooling On requires a fresh reading above 500 rpm.
 
 This branch’s `mgu-repo.json` tells the Store where to find the versioned app archive under `apps/` and the companion manifest under `native/pp-data-overlays/`. The Store links the app against the head unit’s OAP SDK during installation.
 
