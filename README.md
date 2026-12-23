@@ -2,7 +2,7 @@
 
 In MGU Store, add `https://github.com/Boostedda13/PP-ID8-APPS/tree/main`
 as the GitHub source and install **PP DATA** for iDrive 8. The current versions
-are PP DATA `0.2.51` and Overlays `0.1.27`. Installing or updating PP DATA also installs the required
+are PP DATA `0.2.53` and Overlays `0.1.27`. Installing or updating PP DATA also installs the required
 PP DATA Overlays companion through the Store. With no saved shortcut layout, one PP DATA
 icon appears centered to the left of Climate Menu. Settings → Overlays lets you replace it
 or set the shortcut count to zero. The app icon, shortcut, and picker thumbnail share the enlarged PP lettering.
@@ -58,10 +58,16 @@ do not affect the test. Engine shows a message if it is waiting for vehicle
 speed or playback is paused while moving. Turn Simulate off in Settings to end
 the test. It also starts off each time the app launches.
 
-Fault Codes matches descriptions by the reporting control unit and uses
-its exact diagnostic variant when available. It includes built-in summaries
-for 48 distinct codes. To expand coverage, PP DATA can read a private
-coding-tool export or a compatible diagnostic catalog on the head unit.
+Fault Codes asks every responding module for all supported statuses in standard
+fault memory. Every returned code number is visible, including codes without a
+known definition. Short labels such as `Thermostat circuit - open` are scoped
+to the reporting ECU. Where a verified definition is unavailable, the row
+shows its reporting module or address and UDS status.
+
+On a fresh install, PP DATA’s built-in definitions matched 2,317 of 357,900
+tested ECU/identity/code combinations across 27 module addresses. A compatible
+data-only owner catalog can supply additional descriptions without installing
+another scanner.
 [Supported formats and placement](https://github.com/Boostedda13/car-apps/blob/main/apps/pp_engine_preview/source/docs/WORKFLOW.md#fault-description-catalogs)
 
 Settings → Overlays has three equal-width cards for Shortcuts, M Mode, and Shift lights.
