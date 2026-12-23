@@ -2,7 +2,7 @@
 
 In MGU Store, add `https://github.com/Boostedda13/PP-ID8-APPS/tree/main`
 as the GitHub source and install **PP DATA** for iDrive 8. The current versions
-are PP DATA `0.2.49` and Overlays `0.1.26`. Installing or updating PP DATA also installs the required
+are PP DATA `0.2.50` and Overlays `0.1.27`. Installing or updating PP DATA also installs the required
 PP DATA Overlays companion through the Store. With no saved shortcut layout, one PP DATA
 icon appears centered to the left of Climate Menu. Settings → Overlays lets you replace it
 or set the shortcut count to zero. The app icon, shortcut, and picker thumbnail share the enlarged PP lettering.
@@ -31,6 +31,13 @@ on Display units, or highlight it with the knob and press, to switch between
 Metric and SAE. The row shows the current unit system and the gauges use the new
 units immediately. The outlined **Overlays** button beneath the stack has a
 right-pointing arrow and opens the Overlays settings page.
+
+With **Español** enabled, **Engine** shows **Jomar's** beside the full green
+G80 thumbnail. The optional **MHD strip** shows the DME response to Map,
+Exhaust, and Max Cooling commands. DME software `00005D55` supports an
+active-map check when Engine opens. Reopen Engine to refresh it after a
+change through MHD's own menu.
+[Compatibility and validation](https://github.com/Boostedda13/car-apps/blob/main/apps/pp_engine_preview/source/docs/HANDOFF.md#mhd-map-readback-and-command-feedback)
 
 For the live shift indicator, turn on **Shift Encouragement** in regular Settings.
 Set **Start RPM** and **Optimal shift point RPM**, then leave **Simulate** off and open
