@@ -2,7 +2,7 @@
 
 In MGU Store, add `https://github.com/Boostedda13/PP-ID8-APPS/tree/main`
 as the GitHub source and install **PP DATA** for iDrive 8. The current versions
-are PP DATA `0.2.54` and Overlays `0.1.27`. Installing or updating PP DATA also installs the required
+are PP DATA `0.2.55` and Overlays `0.1.27`. Installing or updating PP DATA also installs the required
 PP DATA Overlays companion through the Store. With no saved shortcut layout, one PP DATA
 icon appears centered to the left of Climate Menu. Settings → Overlays lets you replace it
 or set the shortcut count to zero. The app icon, shortcut, and picker thumbnail share the enlarged PP lettering.
@@ -33,8 +33,7 @@ units immediately. The outlined **Overlays** button beneath the stack has a
 right-pointing arrow and opens the Overlays settings page.
 
 With **Español** enabled, **Engine** shows **Jomar's** beside the full green
-G80 thumbnail. The optional **MHD strip** shows the DME response to Map,
-Exhaust, and Max Cooling commands at the far right of the strip. Unselected choices have a visible outline. On DME software `00005D55`, Engine checks the active map when opened and retries if the first reply is missed. An identified unsupported DME shows **Read unavailable**. Reopen Engine to refresh after a change through MHD’s own menu.
+G80 thumbnail. The optional **MHD strip** shows one small LED and the latest DME status to the right of Max Cooling. A green **Map 1 accepted by DME**, for example, confirms that the DME acknowledged the selection. Unselected choices have a visible outline. On DME software `00005C64` and `00005D55`, opening or returning to Engine reads the current map. Missed startup replies retry automatically. If the DME reports a single unsupported program, its ID appears in the amber status message.
 [Compatibility and validation](https://github.com/Boostedda13/car-apps/blob/main/apps/pp_engine_preview/source/docs/HANDOFF.md#mhd-map-readback-and-command-feedback)
 
 For the live shift indicator, turn on **Shift Encouragement** in regular Settings.
