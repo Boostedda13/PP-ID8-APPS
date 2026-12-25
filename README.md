@@ -2,7 +2,7 @@
 
 In MGU Store, add `https://github.com/Boostedda13/PP-ID8-APPS/tree/main`
 as the GitHub source and install **PP DATA** for iDrive 8. The current versions
-are PP DATA `0.2.64` and Overlays `0.1.34`. Installing or updating PP DATA also installs the required
+are PP DATA `0.2.65` and Overlays `0.1.35`. Installing or updating PP DATA also installs the required
 PP DATA Overlays companion through the Store. With no saved shortcut layout, one PP DATA
 icon appears centered to the left of Climate Menu. Settings → Overlays lets you replace it
 or set the shortcut count to zero. The app icon, shortcut, and picker thumbnail share the enlarged PP lettering.
@@ -18,6 +18,8 @@ Off stops new PP DATA diagnostic requests, including cluster reads, fault scans 
 When installing or updating Overlays, MGU Store shows **Restart pending** on the companion if Cluster Renderer has not confirmed loading the PP DATA widget registration. While parked, use **MGU Store → Settings → Restart head unit** once if prompted. The update never requests an automatic reboot. If the registration is already loaded, proceed directly. While parked, try ROAD and use the steering-wheel content selector to choose **PP DATA**. Switch back by choosing Maps. BMW controls availability by layout.
 
 Select **PP DATA** for pre-throttle gauge boost (generic boost when unavailable), ignition angles in cylinder order 1–6, mean knock retard, fuel alcohol percentage and intake temperature above ambient. Cylinder angles are not individual knock corrections. Select **PP FUEL** for rail pressure and lambda versus targets, low-side pressure and fuel alcohol percentage. Both use SAE display units. Support varies by DME. A dash indicates unavailable data. Readings are sampled at different times and are unsuitable for tuning logs.
+
+**Settings → Overlays → Widget diagnostics** is at the bottom right. It defaults to On. The Store installs PP DATA Diagnostics `0.1.0` with PP DATA and Overlays. When a PP widget is showing and the app is closed, Overlays starts this tool on demand. It stops on app takeover, loss of permission or widget dismissal. The widget switch controls background reads only. Use the global **Settings → Diagnostics** switch before external diagnostics or flashing. An unreadable or unresolved profile prevents background reads.
 
 Overlays owns both entries. The selected widget can request measurements while the engine runs with PP DATA closed. The selected widget shares one diagnostic queue with Engine, Fuel & Air, Transmission, Details and Settings. Fault Codes reserves the queue. An active Engine simulation overrides live widget sampling. Diagnostics Off applies across both processes. No MHD commands run in either widget.
 
@@ -129,6 +131,6 @@ controls above the Engine gauges. Touch or use the knob to select them.
 The strip defaults to off and requires a
 compatible MHD tune. A highlighted button shows the map read from the DME or the last choice it acknowledged for that group. Max Cooling On requires a fresh reading above 500 rpm.
 
-This branch’s `mgu-repo.json` tells the Store where to find the versioned app archive under `apps/` and the companion manifest under `native/pp-data-overlays/`. The Store links the app against the head unit’s OAP SDK during installation.
+This branch’s `mgu-repo.json` tells the Store where to find the versioned app archive under `apps/` and the two tool manifests under `native/pp-data-overlays/` and `native/pp-data-diagnostics/`. The Store links the app against the head unit’s OAP SDK during installation.
 
 The development repository contains the source, build instructions, and offline regression checks for seat overlays, M Mode, and Simulate. [Development source](https://github.com/Boostedda13/car-apps/tree/main/apps/pp_engine_preview/source) · [Release runbook](https://github.com/Boostedda13/car-apps/blob/main/apps/pp_engine_preview/source/docs/WORKFLOW.md) · [Regression checks](https://github.com/Boostedda13/car-apps/blob/main/apps/pp_engine_preview/source/docs/WORKFLOW.md#replay-reported-regressions-before-release)

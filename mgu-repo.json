@@ -20,6 +20,10 @@
     {
       "id": "pp-data-overlays",
       "path": "native/pp-data-overlays"
+    },
+    {
+      "id": "pp-data-diagnostics",
+      "path": "native/pp-data-diagnostics"
     }
   ]
 }
