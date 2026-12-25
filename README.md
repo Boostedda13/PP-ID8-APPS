@@ -2,10 +2,16 @@
 
 In MGU Store, add `https://github.com/Boostedda13/PP-ID8-APPS/tree/main`
 as the GitHub source and install **PP DATA** for iDrive 8. The current versions
-are PP DATA `0.2.57` and Overlays `0.1.27`. Installing or updating PP DATA also installs the required
+are PP DATA `0.2.58` and Overlays `0.1.28`. Installing or updating PP DATA also installs the required
 PP DATA Overlays companion through the Store. With no saved shortcut layout, one PP DATA
 icon appears centered to the left of Climate Menu. Settings → Overlays lets you replace it
 or set the shortcut count to zero. The app icon, shortcut, and picker thumbnail share the enlarged PP lettering.
+
+## PP DATA cluster widget test
+
+After updating, let iDrive complete a normal full start while parked. Open **PP DATA → Engine** and leave it visible. In the instrument cluster's widget or content menu, use the steering-wheel controls to select **PP DATA**. Try ROAD first. Pick the BMW map again to switch back. The widget only appears while Engine is active with simulation off. BMW controls availability in each layout.
+
+The companion requires **Cluster renderer 0.11.0 or later** from Robert Nisipeanu’s iDrive Apps Store source. Maps on Cluster is unnecessary. The renderer reads the companion's registration at startup. Never manually restart the cluster renderer on iDrive 8.
 
 Each seat button paints its own LED strip. While heat is on, the strip is a dark band with one LED per level the seat has: red for each confirmed level, dark gray for the rest. Each tap lights one more LED. The fifth tap turns every LED off on a four-level seat, and about three seconds later the strip is clear. The overlay uses no saved backgrounds.
 
@@ -92,7 +98,7 @@ settles. Startup SPORT is a separate option. Select TRACK in BMW M Mode.
 
 Custom shift lights start off. You can enable them for the instrument cluster, include the HUD,
 and set the RPM where the lights begin and where they all flash. The defaults are 4,500 and
-6,500 RPM. Custom lights require Cluster renderer 0.3.6 or later. Vehicles reporting factory
+6,500 RPM. Custom lights require Cluster renderer 0.11.0 or later. Vehicles reporting factory
 M shift lights keep the BMW display. [Cluster renderer](https://github.com/robertnisipeanu/idrive-apps/tree/main/native/cluster-render)
 
 PP DATA has Engine, Fuel & Air, Transmission, Details, Fault Codes, and
