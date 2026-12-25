@@ -2,10 +2,16 @@
 
 In MGU Store, add `https://github.com/Boostedda13/PP-ID8-APPS/tree/main`
 as the GitHub source and install **PP DATA** for iDrive 8. The current versions
-are PP DATA `0.2.62` and Overlays `0.1.32`. Installing or updating PP DATA also installs the required
+are PP DATA `0.2.63` and Overlays `0.1.33`. Installing or updating PP DATA also installs the required
 PP DATA Overlays companion through the Store. With no saved shortcut layout, one PP DATA
 icon appears centered to the left of Climate Menu. Settings → Overlays lets you replace it
 or set the shortcut count to zero. The app icon, shortcut, and picker thumbnail share the enlarged PP lettering.
+
+## Pause diagnostics
+
+Before external diagnostics or flashing, park and switch **Settings → Diagnostics** off. Reopen PP DATA and confirm the red Off switch persisted. Allow any request already sent to finish and follow the flashing tool’s readiness checks. PP DATA cannot stop other apps or confirm that the vehicle is ready to flash.
+
+Off stops new PP DATA diagnostic requests, including cluster reads, fault scans and clears, MHD map checks and adjustments. It survives app exit and normal restarts. Passive vehicle signals, shortcut and climate controls remain available. Choose On to resume after the external tool has finished. Existing profiles default to On. Open PP DATA once after installation to finish settings recovery. The companion waits for saved preferences before requesting diagnostic data.
 
 ## PP DATA cluster widget test
 
