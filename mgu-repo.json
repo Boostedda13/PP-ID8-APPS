@@ -24,6 +24,10 @@
     {
       "id": "pp-data-diagnostics",
       "path": "native/pp-data-diagnostics"
+    },
+    {
+      "id": "pp-data-widgets",
+      "path": "native/pp-data-widgets"
     }
   ]
 }

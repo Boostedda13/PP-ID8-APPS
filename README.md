@@ -2,15 +2,13 @@
 
 In MGU Store, add `https://github.com/Boostedda13/PP-ID8-APPS/tree/main`
 as the GitHub source and install **PP DATA** for iDrive 8. The current versions
-are PP DATA `0.2.66`, Overlays `0.1.36` and Diagnostics `0.1.1`. The Store installs both tools with PP DATA. With no saved shortcut layout, one PP DATA
+are PP DATA `0.2.67`, Overlays `0.1.37`, Widgets `0.1.0` and Diagnostics `0.1.1`. The Store installs all three tools with PP DATA. With no saved shortcut layout, one PP DATA
 icon appears centered to the left of Climate Menu. Settings → Overlays lets you replace it
 or set the shortcut count to zero. The app icon, shortcut, and picker thumbnail share the enlarged PP lettering.
 
 ## Pause diagnostics
 
-Before external diagnostics or flashing, park and switch **Settings → Diagnostics** off. Reopen PP DATA and confirm the red Off switch persisted. Allow any request already sent to finish and follow the flashing tool’s readiness checks. PP DATA cannot stop other apps or confirm that the vehicle is ready to flash.
-
-Off stops new PP DATA diagnostic requests, including cluster reads, fault scans and clears, MHD map checks and adjustments. It survives app exit and normal restarts. Passive vehicle signals, shortcut and climate controls remain available. Choose On to resume after the external tool has finished. Existing profiles default to On. Open PP DATA once after installation to finish settings recovery. The companion waits for saved preferences before requesting diagnostic data.
+Before external diagnostics or flashing, park, turn the climate-bar **PP** switch Off and **leave PP DATA** using Home. Keep the app closed. Allow outstanding requests to finish and verify diagnostic traffic has stopped using your external tool. A red switch alone cannot confirm readiness to flash. Opening PP DATA starts its own foreground diagnostics even with the widgets Off.
 
 ## PP DATA cluster widget test
 
@@ -18,11 +16,11 @@ When installing or updating Overlays, MGU Store shows **Restart pending** on the
 
 Select **PP DATA** for pre-throttle gauge boost (generic boost when unavailable), ignition angles in cylinder order 1–6, mean knock retard, fuel alcohol percentage and intake temperature above ambient. Cylinder angles are not individual knock corrections. Select **PP FUEL** for rail pressure and lambda versus targets, low-side pressure and fuel alcohol percentage. Both use SAE display units. Support varies by DME. A dash indicates unavailable data. Readings are sampled at different times and are unsuitable for tuning logs.
 
-**G87 verification pending.** Standalone readings failed through 0.2.65. See the [parked test and status captions](https://github.com/Boostedda13/car-apps/blob/main/apps/pp_engine_preview/source/docs/HANDOFF.md#parked-reproduction-and-acceptance).
+**G87 verification pending.** The previous build reported Check diagnostics with PP DATA closed. See the [parked test and status captions](https://github.com/Boostedda13/car-apps/blob/main/apps/pp_engine_preview/source/docs/HANDOFF.md#parked-reproduction-and-acceptance).
 
-Tap **PP** immediately to the right of passenger seat heat on the bottom climate bar. Green with the thumb on the right means the saved background preference is On. It does not confirm live readings. Red with the thumb on the left means disabled. This is the same saved switch as **Settings → Overlays → Widget diagnostics**. It defaults to On and works with zero shortcuts. The separate violet shortcut opens PP DATA. Global Diagnostics Off always takes priority. The Store installs PP DATA Diagnostics `0.1.1` with PP DATA and Overlays. When a PP widget is showing and the app is closed, Overlays starts this tool on demand. It stops on app takeover, loss of permission or widget dismissal. The widget switch controls background reads only. Use the global **Settings → Diagnostics** switch before external diagnostics or flashing. An unreadable or unresolved profile prevents background reads.
+Tap **PP** beside passenger heat on the bottom climate bar. This single switch works with zero shortcuts. The violet PP icon opens the dashboard separately. On first installation of PP DATA Widgets the switch starts Off. Tap once for green/right to enable widgets. Red/left turns off their surfaces and reader. The service remembers the setting across restarts. The previous in-app diagnostic switches have been removed.
 
-Overlays owns both entries. The selected widget can request measurements while the engine runs with PP DATA closed. The selected widget shares one diagnostic queue with Engine, Fuel & Air, Transmission, Details and Settings. Fault Codes reserves the queue. An active Engine simulation overrides live widget sampling. Diagnostics Off applies across both processes. No MHD commands run in either widget.
+PP DATA Widgets runs as a background service without an Apps tile. With PP On and a PP widget visible, it uses PP DATA Diagnostics when the app is closed. While PP DATA is active, the selected widget shares the app's diagnostic queue. Fault Codes reserves that queue. Widgets issue no MHD commands. The widget service stores shift preferences separately after PP DATA sends them. Open the dashboard once to sync any existing custom shift settings. Live readings should work without that step.
 
 In Settings, enable **Shift Encouragement** for live RPM or **Simulate** for a parked preview. Set **Shift images** to **Head unit** (default), **Dash**, or **Both**. Dash replaces whichever PP widget is selected and restores it when the picture clears. Allow five seconds for saved changes. For Simulate, open Engine with fresh zero vehicle speed. The preview uses only the artwork and stops on loss of focus, movement or missing speed.
 
@@ -47,7 +45,7 @@ restored settings. Recovery requires the installer to retain the backup and its 
 
 In regular **Settings**, the rows to the right of the gauge table are **Shift
 Encouragement**, **MHD strip**, **Español**, and **Display units**. Enabling Shift
-Encouragement adds its two RPM settings beneath the switch. Shift images appears beside MHD strip when available. Diagnostics sits beside Español. Tap anywhere
+Encouragement adds its two RPM settings beneath the switch. Shift images appears beside MHD strip when available. Tap anywhere
 on Display units, or highlight it with the knob and press, to switch between
 Metric and SAE. The row shows the current unit system and the gauges use the new
 units immediately. The outlined **Overlays** button beneath the stack has a
@@ -132,6 +130,6 @@ controls above the Engine gauges. Touch or use the knob to select them.
 The strip defaults to off and requires a
 compatible MHD tune. A highlighted button shows the map read from the DME or the last choice it acknowledged for that group. Max Cooling On requires a fresh reading above 500 rpm.
 
-This branch’s `mgu-repo.json` tells the Store where to find the versioned app archive under `apps/` and the two tool manifests under `native/pp-data-overlays/` and `native/pp-data-diagnostics/`. The Store links the app against the head unit’s OAP SDK during installation.
+This branch’s `mgu-repo.json` tells the Store where to find the versioned app archive under `apps/` and the three tool manifests under `native/pp-data-overlays/`, `native/pp-data-widgets/` and `native/pp-data-diagnostics/`. The Store links the app against the head unit’s OAP SDK during installation.
 
 The development repository contains the source, build instructions, and offline regression checks for seat overlays, M Mode, and Simulate. [Development source](https://github.com/Boostedda13/car-apps/tree/main/apps/pp_engine_preview/source) · [Release runbook](https://github.com/Boostedda13/car-apps/blob/main/apps/pp_engine_preview/source/docs/WORKFLOW.md) · [Regression checks](https://github.com/Boostedda13/car-apps/blob/main/apps/pp_engine_preview/source/docs/WORKFLOW.md#replay-reported-regressions-before-release)
