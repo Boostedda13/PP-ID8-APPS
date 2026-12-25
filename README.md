@@ -2,7 +2,7 @@
 
 In MGU Store, add `https://github.com/Boostedda13/PP-ID8-APPS/tree/main`
 as the GitHub source and install **PP DATA** for iDrive 8. The current versions
-are PP DATA `0.2.61` and Overlays `0.1.31`. Installing or updating PP DATA also installs the required
+are PP DATA `0.2.62` and Overlays `0.1.32`. Installing or updating PP DATA also installs the required
 PP DATA Overlays companion through the Store. With no saved shortcut layout, one PP DATA
 icon appears centered to the left of Climate Menu. Settings → Overlays lets you replace it
 or set the shortcut count to zero. The app icon, shortcut, and picker thumbnail share the enlarged PP lettering.
@@ -15,7 +15,7 @@ Select **PP DATA** for pre-throttle gauge boost (generic boost when unavailable)
 
 Overlays owns both entries. The selected widget can request measurements while the engine runs with PP DATA closed. The Engine page uses its existing diagnostic queue when visible. Other app tabs pause widget diagnostic requests. No MHD commands run in either widget.
 
-In regular Settings, enable **Shift Encouragement** and press **Shift images** to cycle **Head unit** (default), **Dash**, or **Both**. Dash uses the selected PP DATA or PP FUEL widget. Allow five seconds for saved changes. Simulate previews the head unit only.
+In Settings, enable **Shift Encouragement** for live RPM or **Simulate** for a parked preview. Set **Shift images** to **Head unit** (default), **Dash**, or **Both**. Dash replaces whichever PP widget is selected and restores it when the picture clears. Allow five seconds for saved changes. For Simulate, open Engine with fresh zero vehicle speed. The preview uses only the artwork and stops on loss of focus, movement or missing speed.
 
 The companion requires **Cluster renderer 0.11.0 or later** from Robert Nisipeanu’s iDrive Apps Store source. Maps on Cluster is unnecessary. The renderer reads the companion's registration at startup. Never manually restart the cluster renderer on iDrive 8.
 
