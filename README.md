@@ -2,14 +2,14 @@
 
 In MGU Store, add `https://github.com/Boostedda13/PP-ID8-APPS/tree/main`
 as the GitHub source and install **PP DATA** for iDrive 8. The current versions
-are PP DATA `0.2.58` and Overlays `0.1.28`. Installing or updating PP DATA also installs the required
+are PP DATA `0.2.59` and Overlays `0.1.29`. Installing or updating PP DATA also installs the required
 PP DATA Overlays companion through the Store. With no saved shortcut layout, one PP DATA
 icon appears centered to the left of Climate Menu. Settings → Overlays lets you replace it
 or set the shortcut count to zero. The app icon, shortcut, and picker thumbnail share the enlarged PP lettering.
 
 ## PP DATA cluster widget test
 
-After updating, let iDrive complete a normal full start while parked. Open **PP DATA → Engine** and leave it visible. In the instrument cluster's widget or content menu, use the steering-wheel controls to select **PP DATA**. Try ROAD first. Pick the BMW map again to switch back. The widget only appears while Engine is active with simulation off. BMW controls availability in each layout.
+When installing or updating Overlays, MGU Store shows **Restart pending** on the companion if Cluster Renderer has not confirmed loading the PP DATA widget registration. While parked, use **MGU Store → Settings → Restart head unit** once if prompted. The update never requests an automatic reboot. If the registration is already loaded, proceed directly. Open **PP DATA → Engine** and leave it visible. In the instrument cluster's widget or content menu, use the steering-wheel controls to select **PP DATA**. Try ROAD first. Pick the BMW map again to switch back. The widget only appears while Engine is active with simulation off. BMW controls availability in each layout.
 
 The companion requires **Cluster renderer 0.11.0 or later** from Robert Nisipeanu’s iDrive Apps Store source. Maps on Cluster is unnecessary. The renderer reads the companion's registration at startup. Never manually restart the cluster renderer on iDrive 8.
 
