@@ -2,7 +2,7 @@
 
 In MGU Store, add `https://github.com/Boostedda13/PP-ID8-APPS/tree/main`
 as the GitHub source and install **PP DATA** for iDrive 8. The current versions
-are PP DATA `0.2.63` and Overlays `0.1.33`. Installing or updating PP DATA also installs the required
+are PP DATA `0.2.64` and Overlays `0.1.34`. Installing or updating PP DATA also installs the required
 PP DATA Overlays companion through the Store. With no saved shortcut layout, one PP DATA
 icon appears centered to the left of Climate Menu. Settings → Overlays lets you replace it
 or set the shortcut count to zero. The app icon, shortcut, and picker thumbnail share the enlarged PP lettering.
@@ -19,7 +19,7 @@ When installing or updating Overlays, MGU Store shows **Restart pending** on the
 
 Select **PP DATA** for pre-throttle gauge boost (generic boost when unavailable), ignition angles in cylinder order 1–6, mean knock retard, fuel alcohol percentage and intake temperature above ambient. Cylinder angles are not individual knock corrections. Select **PP FUEL** for rail pressure and lambda versus targets, low-side pressure and fuel alcohol percentage. Both use SAE display units. Support varies by DME. A dash indicates unavailable data. Readings are sampled at different times and are unsuitable for tuning logs.
 
-Overlays owns both entries. The selected widget can request measurements while the engine runs with PP DATA closed. The Engine page uses its existing diagnostic queue when visible. Other app tabs pause widget diagnostic requests. No MHD commands run in either widget.
+Overlays owns both entries. The selected widget can request measurements while the engine runs with PP DATA closed. The selected widget shares one diagnostic queue with Engine, Fuel & Air, Transmission, Details and Settings. Fault Codes reserves the queue. An active Engine simulation overrides live widget sampling. Diagnostics Off applies across both processes. No MHD commands run in either widget.
 
 In Settings, enable **Shift Encouragement** for live RPM or **Simulate** for a parked preview. Set **Shift images** to **Head unit** (default), **Dash**, or **Both**. Dash replaces whichever PP widget is selected and restores it when the picture clears. Allow five seconds for saved changes. For Simulate, open Engine with fresh zero vehicle speed. The preview uses only the artwork and stops on loss of focus, movement or missing speed.
 
