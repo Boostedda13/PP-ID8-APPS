@@ -1,7 +1,7 @@
 {
   "id": "pp-data-overlays",
   "kind": "tool",
-  "version": "0.1.30",
+  "version": "0.1.31",
   "title": "PP DATA Overlays",
   "description": "iDrive 8 cluster widget, shortcuts, heater buttons, shift lights, and M Mode mappings for PP DATA.",
   "mguHmi": [
@@ -55,6 +55,11 @@
       "mode": "0644"
     },
     {
+      "path": "package/data/cluster-signals.js",
+      "from": "package/data/cluster-signals.js",
+      "mode": "0644"
+    },
+    {
       "path": "package/data/units.js",
       "from": "package/data/units.js",
       "mode": "0644"
@@ -67,6 +72,16 @@
     {
       "path": "package/renderer/performance-widget.js",
       "from": "package/renderer/performance-widget.js",
+      "mode": "0644"
+    },
+    {
+      "path": "package/renderer/wordmark.gz",
+      "from": "package/renderer/wordmark.gz",
+      "mode": "0644"
+    },
+    {
+      "path": "package/renderer/turbo.gz",
+      "from": "package/renderer/turbo.gz",
       "mode": "0644"
     },
     {
@@ -122,6 +137,11 @@
     {
       "path": "cluster-render.d/ppdata.conf",
       "from": "cluster-render.d/ppdata.conf",
+      "mode": "0644"
+    },
+    {
+      "path": "cluster-render.d/ppfuel.conf",
+      "from": "cluster-render.d/ppfuel.conf",
       "mode": "0644"
     },
     {

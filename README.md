@@ -2,7 +2,7 @@
 
 In MGU Store, add `https://github.com/Boostedda13/PP-ID8-APPS/tree/main`
 as the GitHub source and install **PP DATA** for iDrive 8. The current versions
-are PP DATA `0.2.60` and Overlays `0.1.30`. Installing or updating PP DATA also installs the required
+are PP DATA `0.2.61` and Overlays `0.1.31`. Installing or updating PP DATA also installs the required
 PP DATA Overlays companion through the Store. With no saved shortcut layout, one PP DATA
 icon appears centered to the left of Climate Menu. Settings → Overlays lets you replace it
 or set the shortcut count to zero. The app icon, shortcut, and picker thumbnail share the enlarged PP lettering.
@@ -11,9 +11,11 @@ or set the shortcut count to zero. The app icon, shortcut, and picker thumbnail 
 
 When installing or updating Overlays, MGU Store shows **Restart pending** on the companion if Cluster Renderer has not confirmed loading the PP DATA widget registration. While parked, use **MGU Store → Settings → Restart head unit** once if prompted. The update never requests an automatic reboot. If the registration is already loaded, proceed directly. While parked, try ROAD and use the steering-wheel content selector to choose **PP DATA**. Switch back by choosing Maps. BMW controls availability by layout.
 
-Overlays owns the PP TUNED widget, so the center-screen app can stay closed. The reader runs only while the widget is shown. Engine can supply its existing readings. With PP DATA closed and the engine running, the companion can read intake temperature. Without intake readings the lower rows show coolant and outside temperature. No MHD commands run in the widget.
+Select **PP DATA** for pre-throttle gauge boost (generic boost when unavailable), ignition angles in cylinder order 1–6, mean knock retard, fuel alcohol percentage and intake temperature above ambient. Cylinder angles are not individual knock corrections. Select **PP FUEL** for rail pressure and lambda versus targets, low-side pressure and fuel alcohol percentage. Both use SAE display units. Support varies by DME. A dash indicates unavailable data. Readings are sampled at different times and are unsuitable for tuning logs.
 
-In regular Settings, enable **Shift Encouragement** and press **Shift images** to cycle **Head unit** (default), **Dash**, or **Both**. Dash uses the selected PP DATA widget. Allow five seconds for saved changes. Simulate previews the head unit only.
+Overlays owns both entries. The selected widget can request measurements while the engine runs with PP DATA closed. The Engine page uses its existing diagnostic queue when visible. Other app tabs pause widget diagnostic requests. No MHD commands run in either widget.
+
+In regular Settings, enable **Shift Encouragement** and press **Shift images** to cycle **Head unit** (default), **Dash**, or **Both**. Dash uses the selected PP DATA or PP FUEL widget. Allow five seconds for saved changes. Simulate previews the head unit only.
 
 The companion requires **Cluster renderer 0.11.0 or later** from Robert Nisipeanu’s iDrive Apps Store source. Maps on Cluster is unnecessary. The renderer reads the companion's registration at startup. Never manually restart the cluster renderer on iDrive 8.
 
