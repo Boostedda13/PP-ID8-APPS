@@ -1,6 +1,6 @@
 {
   "id": "pp_engine_preview",
-  "version": "0.2.68",
+  "version": "0.2.69",
   "title": "PP DATA",
   "description": "Live engine readings, fault diagnostics, and climate-bar shortcuts for iDrive 8. Includes on-demand cluster diagnostics when PP DATA is closed.",
   "mguHmi": [
@@ -8,8 +8,8 @@
   ],
   "requires": {
     "mgu-deploy": "0.7.5",
-    "pp-data-overlays": "0.1.38",
-    "pp-data-widgets": "0.1.1",
+    "pp-data-overlays": "0.1.39",
+    "pp-data-widgets": "0.1.2",
     "pp-data-diagnostics": "0.1.2"
   },
   "needs": [
