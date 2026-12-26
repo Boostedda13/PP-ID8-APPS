@@ -2,7 +2,7 @@
 
 In MGU Store, add `https://github.com/Boostedda13/PP-ID8-APPS/tree/main`
 as the GitHub source and install **PP DATA** for iDrive 8. The current versions
-are PP DATA `0.2.70`, Overlays `0.1.40`, Widgets `0.1.3` and Diagnostics `0.1.3`. The Store installs all three tools with PP DATA. With no saved shortcut layout, one PP DATA
+are PP DATA `0.2.71`, Overlays `0.1.41`, Widgets `0.1.4` and Diagnostics `0.1.4`. The Store installs all three tools with PP DATA. With no saved shortcut layout, one PP DATA
 icon appears centered to the left of Climate Menu. Settings → Overlays lets you replace it
 or set the shortcut count to zero. The app icon, shortcut, and picker thumbnail share the enlarged PP lettering.
 
@@ -16,9 +16,9 @@ When installing or updating Overlays, MGU Store shows **Restart pending** on the
 
 Select **PP DATA** for pre-throttle gauge boost (generic boost when unavailable), ignition angles in cylinder order 1–6, mean knock retard, fuel alcohol percentage and intake temperature above ambient. Cylinder angles are not individual knock corrections. Select **PP FUEL** for rail pressure and lambda versus targets, low-side pressure and fuel alcohol percentage. Both use SAE display units. Support varies by DME. A dash indicates unavailable data. Readings are sampled at different times and are unsuitable for tuning logs.
 
-**Car checks still open.** Standalone widget data passed on the G87 with 0.2.69. Release 0.2.70 refreshes the widget faster while PP DATA is open and reads the MHD flex fuel sensor on supported DME software. Neither has been checked on the car yet. See the [parked test and status captions](https://github.com/Boostedda13/car-apps/blob/main/apps/pp_engine_preview/source/docs/HANDOFF.md#parked-reproduction-and-acceptance).
+**Car checks still open.** Standalone widget data passed on the G87 with 0.2.69. Release 0.2.70 refreshes the widget faster while PP DATA is open and reads the MHD flex fuel sensor on supported DME software. Release 0.2.71 skips readings the car already supplies, loads the shift pictures ahead of time and recovers better from missed readings. None of this has been checked on the car yet. See the [parked test and status captions](https://github.com/Boostedda13/car-apps/blob/main/apps/pp_engine_preview/source/docs/HANDOFF.md#parked-reproduction-and-acceptance).
 
-Tap **PP** beside passenger heat on the bottom climate bar. This single switch works with zero shortcuts. The violet PP icon opens the dashboard separately. On first installation of PP DATA Widgets the switch starts Off. Tap once for green/right to enable widgets. Red/left turns off their surfaces and reader. The service remembers the setting across restarts. The previous in-app diagnostic switches have been removed.
+Tap **PP** beside passenger heat on the bottom climate bar. This single switch works with zero shortcuts. The violet PP icon opens the dashboard separately. On first installation of PP DATA Widgets the switch starts Off. Tap once for green/right to enable widgets. Red/left turns off their surfaces and reader. The service remembers the setting across restarts.
 
 PP DATA Widgets runs as a background service without an Apps tile. With PP On and a PP widget visible, it is designed to start PP DATA Diagnostics when the dashboard closes. While PP DATA is active, the selected widget shares the app's diagnostic queue. Fault Codes reserves that queue. Widgets issue no MHD commands. The widget service stores shift preferences separately after PP DATA sends them. Open the dashboard once to sync any existing custom shift settings. Independent live readings remain unverified on other vehicles.
 
@@ -26,7 +26,7 @@ In Settings, enable **Shift Encouragement** for live RPM or **Simulate** for a p
 
 The companion requires **Cluster renderer 0.11.0 or later** from Robert Nisipeanu’s iDrive Apps Store source. Maps on Cluster is unnecessary. The renderer reads the companion's registration at startup. Never manually restart the cluster renderer on iDrive 8.
 
-Each seat button paints its own LED strip. While heat is on, the strip is a dark band with one LED per level the seat has: red for each confirmed level, dark gray for the rest. Each tap lights one more LED. The fifth tap turns every LED off on a four-level seat, and about three seconds later the strip is clear. The overlay uses no saved backgrounds.
+Each seat button paints its own LED strip. While heat is on, the strip is a dark band with one LED per level the seat has: red for each confirmed level, dark gray for the rest. Each tap lights one more LED. The fifth tap turns every LED off on a four-level seat, and about three seconds later the strip is clear.
 
 Only one tool may draw a seat button. While one of its seat buttons is on the screen, the companion keeps IterioDev Overlays’ button on that spot switched off. **PP DATA → Settings → Overlays → Hide IterioDev seat buttons** switches off both of that tool’s seat buttons at once. How the dark strip looks on the dash still needs confirmation on the car. [Drawing and verification](https://github.com/Boostedda13/car-apps/blob/main/apps/pp_engine_preview/source/docs/HEATED-SEAT-DRAWING.md)
 
