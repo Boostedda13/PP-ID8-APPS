@@ -2,7 +2,7 @@
 
 In MGU Store, add `https://github.com/Boostedda13/PP-ID8-APPS/tree/main`
 as the GitHub source and install **PP DATA** for iDrive 8. The current versions
-are PP DATA `0.2.71`, Overlays `0.1.41`, Widgets `0.1.4` and Diagnostics `0.1.4`. The Store installs all three tools with PP DATA. With no saved shortcut layout, one PP DATA
+are PP DATA `0.2.76`, Overlays `0.1.46`, Widgets `0.1.9` and Diagnostics `0.1.8`. The Store installs all three tools with PP DATA. With no saved shortcut layout, one PP DATA
 icon appears centered to the left of Climate Menu. Settings → Overlays lets you replace it
 or set the shortcut count to zero. The app icon, shortcut, and picker thumbnail share the enlarged PP lettering.
 
