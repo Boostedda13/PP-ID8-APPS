@@ -1,16 +1,16 @@
 {
   "id": "pp-data-widgets",
   "kind": "tool",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "title": "PP DATA Widgets",
-  "description": "Runs PP DATA and PP FUEL instrument cluster widgets independently of the foreground app.",
+  "description": "Runs the six PP instrument cluster widgets independently of the foreground app.",
   "mguHmi": [
     "ID8"
   ],
   "optional": true,
   "uninstallable": true,
   "requires": {
-    "pp-data-diagnostics": "0.1.4",
+    "pp-data-diagnostics": "0.1.5",
     "cluster-render": "0.11.0",
     "mgu-deploy": "0.7.11"
   },
@@ -76,8 +76,8 @@
       "mode": "0644"
     },
     {
-      "path": "package/renderer/turbo.gz",
-      "from": "package/renderer/turbo.gz",
+      "path": "package/renderer/widget-icons.gz",
+      "from": "package/renderer/widget-icons.gz",
       "mode": "0644"
     },
     {
@@ -133,6 +133,16 @@
     {
       "path": "tools/pp-data-overlays/settings-recovery.js",
       "from": "tools/pp-data-overlays/settings-recovery.js",
+      "mode": "0644"
+    },
+    {
+      "path": "package/renderer/wordmark.js",
+      "from": "package/renderer/wordmark.js",
+      "mode": "0644"
+    },
+    {
+      "path": "package/data/widget-views.js",
+      "from": "package/data/widget-views.js",
       "mode": "0644"
     },
     {
