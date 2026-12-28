@@ -1,6 +1,6 @@
 # PP DATA Overlays for iDrive 8
 
-PP DATA `0.2.76` requires Overlays `0.1.46`, Widgets `0.1.9` and Diagnostics `0.1.8` or later. The Store installs or updates all three tools as part of installing PP DATA. PP DATA supplies the settings screen and the tool draws the shortcut and heat icons through Robert's mgu-render. The tool uses the installed iDrive firmware for screen navigation and climate requests.
+PP DATA `0.2.77` requires Overlays `0.1.47`, Widgets `0.1.10` and Diagnostics `0.1.9` or later. The Store installs or updates all three tools as part of installing PP DATA. PP DATA supplies the settings screen and the tool draws the shortcut and heat icons through Robert's mgu-render. The tool uses the installed iDrive firmware for screen navigation and climate requests.
 
 Settings → Overlays shows three equal-width cards for shortcuts, M Mode mappings, and shift lights. The lower climate bar still shows the live seat and steering-wheel heat icons. Tap a shortcut slot to open its destination and icon controls inline. The picker and assigned slots show the artwork used on the lower bar. App previews load only for visible choices and slots.
 
@@ -18,7 +18,7 @@ When installing or updating Overlays, MGU Store shows **Restart pending** on the
 
 Select **PP DATA** for boost before the throttle in psi, with leaning slats that climb on a 0 to 40 psi scale. The white slat marks the peak of the last pull. Boost shows a dash when the DME does not supply the pre-throttle pressure. The bottom row shows fuel alcohol as E content, average knock retard, and intake temperature in °F with the difference from outside beside it. The spark plug turns red from 3° of average retard. On supported MHD software the active map sits in the corner, and a map switch fills the widget for two seconds. Select **PP FUEL** for HPFP rail pressure and lambda, each with a gauge and its target beside the crosshair, plus LPFP low-side pressure and E content. The white slat marks the target. The rail gauge runs from 0 to 6,000 psi and the lambda gauge from 0.60 to 1.20. All pressures are in psi. Support varies by DME. A dash indicates unavailable data. Readings are sampled at different times and are unsuitable for tuning logs.
 
-Four more widgets use the same style. **PP BOOST** shows boost with its target and wastegate. **PP HEAT** shows engine oil, coolant, gearbox oil, intake temperature and oil pressure. **PP KNOCK** shows the timing correction of each cylinder and holds the worst one until the next pull. **PP PULL** sums up the last pull. A pull counts once it reaches 10 psi. It is recorded on every PP widget that shows boost and stays through widget switches, Maps and engine stops until the next one or a restart of the widget service. Fuel readings are only filled in when PP PULL is the widget on the cluster during the pull. Choose which widgets the cluster lists in **PP DATA → Settings → Overlays**, in the Dash widgets row. At least one stays on. Only the widget on the cluster asks the car for data. [Requests per widget](https://github.com/Boostedda13/car-apps/blob/main/apps/pp_engine_preview/source/docs/WIDGET-REQUESTS.md)
+Four more widgets use the same style. **PP BOOST** shows boost with its target and wastegate duty cycle. **PP HEAT** shows engine oil, coolant, gearbox oil, intake temperature and oil pressure. **PP KNOCK** shows the timing correction of each cylinder and holds the worst one until the next pull. **PP PULL** sums up the last pull. A pull counts once it reaches 10 psi. It is recorded on every PP widget that shows boost and stays through widget switches, Maps and engine stops until the next one or a restart of the widget service. Fuel readings are only filled in when PP PULL is the widget on the cluster during the pull. Choose which widgets the cluster lists in **PP DATA → Settings → Overlays**, in the Dash widgets row. At least one stays on. Only the widget on the cluster asks the car for data. [Requests per widget](https://github.com/Boostedda13/car-apps/blob/main/apps/pp_engine_preview/source/docs/WIDGET-REQUESTS.md)
 
 Tap **PP DASH** beside the heated steering wheel button on the bottom climate bar. The whole button takes the touch, over the full height of the bar. It works with zero shortcuts. The violet PP icon opens the dashboard separately. On first installation of PP DATA Widgets it starts off. The word DASH is green while the widgets are on and red while they are off. Off removes their surfaces and stops their reader. The service remembers the setting across restarts.
 
@@ -67,10 +67,10 @@ The builder writes these files to `--out`. Keep them together under `mgu-repo/` 
 
 | File | Purpose |
 | --- | --- |
-| `pp_engine_preview@0.2.76.tgz` | PP DATA app source package. The Store builds it on the MGU with a stock BMW SDK donor. |
-| `pp-data-overlays@0.1.46.tgz` | Overlay companion. Requires mgu-deploy `0.7.11` or later and mgu-render `0.6.10` or later. |
-| `pp-data-widgets@0.1.9.tgz` | Standalone cluster service and PP DASH state. Requires cluster-render 0.11.0 or later. |
-| `pp-data-diagnostics@0.1.8.tgz` | On-demand widget reader. Requires mgu-deploy `0.7.11` or later. |
+| `pp_engine_preview@0.2.77.tgz` | PP DATA app source package. The Store builds it on the MGU with a stock BMW SDK donor. |
+| `pp-data-overlays@0.1.47.tgz` | Overlay companion. Requires mgu-deploy `0.7.11` or later and mgu-render `0.6.10` or later. |
+| `pp-data-widgets@0.1.10.tgz` | Standalone cluster service and PP DASH state. Requires cluster-render 0.11.0 or later. |
+| `pp-data-diagnostics@0.1.9.tgz` | On-demand widget reader. Requires mgu-deploy `0.7.11` or later. |
 | `catalog.json` and `PP.png` | Store listing, package sizes, SHA-256 hashes, and PP DATA artwork. |
 
 ## Head-unit integration
